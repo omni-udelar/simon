@@ -54,6 +54,10 @@ class QoTEvaluator
     /// allocation is already released and the next option may be tried.
     bool admit(int demandId, const std::string &src, const std::string &dst, double rateGbps, LightpathAllocator &allocator);
 
+    /// Wall-clock time of the last admit(), in us, without the logging it does (snapshots, vectors,
+    /// ML dataset, shadow mode). Meaningless when mode() is "none".
+    double decisionTimeUs() const { return decisionTimeUs_; }
+
     /// Registers the demand's committed lightpath (both directions) in the QoT model of the
     /// data plane and re-evaluates the network; no admission decision is taken
     void registerCommitted(int demandId, const LightpathAllocator &allocator, const char *trigger);
@@ -68,6 +72,7 @@ class QoTEvaluator
 
   private:
     std::vector<int> tornDown_;
+    double decisionTimeUs_ = 0.0;
 #ifdef GNPY_INTEGRATION
     BuildTopology *builder_ = nullptr;
     bool gnpyEnabled_ = false;

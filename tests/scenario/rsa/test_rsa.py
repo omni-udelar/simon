@@ -26,6 +26,7 @@ EXPECTED = {
     "HopLimitFail": ("hop_limit_fail.xml", {1: True, 2: False, 3: True}),
     # 49 x 7 slots = 343 of 344: the 50th 400G channel does not fit
     "SpectrumFail": ("spectrum_fail.xml", {**{i: True for i in range(1, 50)}, 50: False}),
+    "SliceablePort": ("sliceable_port.xml", {1: True, 2: True, 3: True}),
 }
 
 
@@ -70,3 +71,11 @@ def test_teardown_stops_only_that_demands_client_traffic(sim):
     # pings sent at 0.1 .. 5.9 s, before the teardown, are answered; later ones are lost
     assert replies0 == 30
     assert sent0 == sent1
+
+
+def test_sliceable_port_raises_no_loss_of_light(sim):
+    """SliceablePort: demand 2 moves a[0]'s laser off demand 1's channel, so b[0] sees no light."""
+    run = sim("SliceablePort")
+    ev = run.topology_events
+    alarms = ev[ev["cause"] == "portLossOfLight"]
+    assert alarms.empty, f"portLossOfLight raised:\n{alarms.to_string()}"

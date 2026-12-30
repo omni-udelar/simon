@@ -14,7 +14,8 @@ tests/
 ```
 
 Runnable studies that are not tests live in `simulations/`, like INET's `examples/`: the
-Brittany mesh at scale (`simulations/brittany/`). The ML topologies are in `topologies/ned/`.
+Brittany mesh at scale (`simulations/brittany/`) and the performance benchmark
+(`simulations/benchmark/`). The ML topologies are in `topologies/ned/`.
 
 ## Scenarios
 
@@ -22,7 +23,7 @@ Brittany mesh at scale (`simulations/brittany/`). The ML topologies are in `topo
 |---|---|---|
 | `scenario/rsa` | ring, chain, one fiber | Each rejection hits its named cause: reach, hop limit, spectrum, rate, busy transponder |
 | `scenario/rmsacontroller` | ROADM, OXC, ROADM | Pings over three pairs; the degree channel limit rejects the fifth |
-| `scenario/otn` | one lightpath | ODU rates shape client throughput; tributary-slot mismatch delivers nothing |
+| `scenario/otn` | one lightpath | ODU rates shape client throughput; an overload stays in its ODU; tributary-slot mismatch delivers nothing |
 | `scenario/transponder` | two ROADMs | Teardown stops the client; ODUs isolate clients; IP over the transport |
 | `scenario/roadm` | hub and two ROADMs | A restored lightpath leaves its transponder's old channel to its new owner |
 | `scenario/amplifier` | AmplifiedLine | An EDFA makes up an 80 km span; a 200 km span leaves the receiver below its floor |
@@ -30,6 +31,7 @@ Brittany mesh at scale (`simulations/brittany/`). The ML topologies are in `topo
 | `scenario/powercontrol` | AmplifiedLine, 3 spans | AGC saturation under load, NF-optimized AGC, the GA optimizer |
 | `scenario/adaptivecontroller` | four-ROADM mesh | Restoration after cuts; the degradation chain (TCA, degraded service, clears) |
 | `scenario/networkstate` | three ROADMs, two parallel fibers | Explicit lightpaths deployed as given (an infeasible one too); each hardware rejection; launch power and ODUs; a lightpath set up on a cut fiber; restoration; tear-down-weakest |
+| `scenario/performance` | the benchmark's grid, 2x2 | The PerformanceMonitor's samples: active lightpaths, line frames, time, memory and the latency of each QoT check; the benchmark delivers its whole load |
 | `validation/gnpy` | GNPy's examples, AmplifiedLine | The QoT engine against standalone GNPy; the GN model against GGN |
 
 `networks/AmplifiedLine.ned` is the line most GNPy scenarios share: n client pairs, an

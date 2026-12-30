@@ -18,7 +18,7 @@ import inet.queueing.classifier.ContentBasedClassifier;
 import inet.node.ethernet.EthernetSwitch;
 import inet.queueing.common.PacketMultiplexer;
 import inet.linklayer.ethernet.basic.EthernetInterface;
-import inet.node.ethernet.Eth100G;
+import inet.node.ethernet.EthernetLink;
 
 module OpticalTransponder
 {
@@ -39,12 +39,18 @@ module OpticalTransponder
         // Low-order ODU terminations per line port. With no otnConfig, they share the OTU equally.
         int numODUPerOTU = default(1);
 
+        // Link between the client switch and the ODU classifier, shared by all client ports. Model plumbing
+        // with no counterpart in a real transponder: it must stay above the clients' total rate, or they
+        // contend here instead of in their ODUs. Any INET Ethernet rate (800 Gbps is the highest).
+        double switchDatarate @unit(bps) = default(800Gbps);
+
         // OTU and ODU interfaces (OpenROADM names): <OTU id> with rate, otucn-n-rate and trail trace;
         // <ODU id> with rate (ODU0..ODU4, ODU2e, ODUflex-gfp/-cbr/-imp and its parameter),
         // client-mapping, trib-port-number, trib-slots or opucn-trib-slots, and client-port.
         xml otnConfig = default(xml("<otnConfig></otnConfig>"));
 
         controlplane.controlPlaneController = default(isFlexiGrid ? "TransceiverControlPlaneFlexi" : "TransceiverControlPlaneFix");
+        transceiver[*].rx.lossOfLightAlarm = default(!sliceable);
         lineEth.mac.promiscuous = default(true);
         lineEth.interfaceTableModule = default("");
     gates:
@@ -94,7 +100,7 @@ module OpticalTransponder
             ethg[i] <--> switch.ethg[i];
         }
 
-        switch.ethg[numClientPorts] <--> Eth100G <--> lineEth.phys;
+        switch.ethg[numClientPorts] <--> EthernetLink { datarate = parent.switchDatarate; } <--> lineEth.phys;
         lineEth.upperLayerOut --> clientToOTNMapper.in;
         lineEth.upperLayerIn <-- clientToOTNMapper.out;
 

@@ -14,6 +14,7 @@ void RmsaController::initialize()
 {
     BaseController::initialize();
     rsa.setTopology(&builder.getTopology());
+    qotDecisionTimeSignal_ = registerSignal("qotDecisionTime");
 }
 
 void RmsaController::routeDemand(int id, DemandSpec &spec)
@@ -67,6 +68,8 @@ void RmsaController::routeDemand(int id, DemandSpec &spec)
 bool RmsaController::admit(int demandId, const DemandSpec &spec)
 {
     bool admitted = qot_.admit(demandId, spec.src, spec.dst, spec.rateGbps, allocator_);
+    if (qot_.mode() != "none")
+        emit(qotDecisionTimeSignal_, qot_.decisionTimeUs());
     for (int victim : qot_.takeTornDown())
         tearDownForDegradation(victim, demandId);
     return admitted;
@@ -84,7 +87,7 @@ std::vector<RmsaController::Option> RmsaController::computeOptions(const DemandS
     for (const std::string &mode : supportedModes(spec.src))
         if (dstModes.count(mode))
             modes.insert(mode);
-    std::vector<Option> options = rsa.calculateOptions(spec.src, spec.dst, spec.rateGbps, spec.targetWidthGHz, modes);
+    std::vector<Option> options = rsa.calculateOptions(spec.src, spec.dst, spec.rateGbps, spec.targetWidthGHz, modes, spec.startSlot);
     size_t before = options.size();
     options.erase(std::remove_if(options.begin(), options.end(), [&](const Option &o) { return !oxcChannelsFree(o.path); }),
                   options.end());

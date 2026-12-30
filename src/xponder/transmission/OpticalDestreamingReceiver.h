@@ -94,6 +94,7 @@ class OpticalDestreamingReceiver : public StreamingReceiverBase
     LaserStatusMaintainer inputLaserStatus_;  // payload lasers lit at the input
     bool lightArmed_ = false;
     bool lossOfLightRaised_ = false;
+    bool lossOfLightAlarm_ = true;            // false on a port that carries several channels (sliceable)
 
     virtual bool hasLightInWindow() const;
     virtual void updateLossOfLight();

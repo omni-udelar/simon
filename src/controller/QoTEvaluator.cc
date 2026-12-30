@@ -9,6 +9,35 @@
 
 #ifdef GNPY_INTEGRATION
 
+namespace {
+
+/// Adds the time it exists, minus its pauses, to a total in us
+class Stopwatch
+{
+    using Clock = std::chrono::steady_clock;
+    double &totalUs_;
+    Clock::time_point start_ = Clock::now();
+    bool running_ = true;
+
+  public:
+    explicit Stopwatch(double &totalUs) : totalUs_(totalUs) {}
+    ~Stopwatch() { pause(); }
+
+    void pause()
+    {
+        if (running_)
+            totalUs_ += std::chrono::duration<double, std::micro>(Clock::now() - start_).count();
+        running_ = false;
+    }
+    void resume()
+    {
+        start_ = Clock::now();
+        running_ = true;
+    }
+};
+
+} // namespace
+
 void QoTEvaluator::initialize(cComponent *owner, BuildTopology *builder)
 {
     builder_ = builder;
@@ -141,6 +170,9 @@ bool QoTEvaluator::admit(int demandId, const std::string &src, const std::string
         mlLogger_.updateRequestFeatures(lp.slotsUsed, lp.startSlot, lp.forward.hops, lp.forward.totalLengthKm, lp.modulation,
                                         0.0f); // Default 0 dBm launch power
 
+    decisionTimeUs_ = 0.0;
+    Stopwatch stopwatch(decisionTimeUs_);
+
     bool infeasible = false;
     float logOsnr = -99.0f;
     float logRequiredOsnr = -99.0f;
@@ -163,21 +195,27 @@ bool QoTEvaluator::admit(int demandId, const std::string &src, const std::string
             EvaluateLightpathResult evalResult;
             if (gnpyModule_->isGaOptimizerEnabled()) {
                 evalResult = gnpyModule_->evaluateWithGaOptimizer();
+                stopwatch.pause();
                 gnpyModule_->takeSnapshot(simTime(), fwdId, "allocation_ga", evalResult.amplifiersOptimized, evalResult.edfaChanges,
                                           evalResult.saturationEvents, evalResult.agcIterations, evalResult.agcMaxGainChangeDb);
             }
             else {
                 evalResult = gnpyModule_->evaluateNetwork();
+                stopwatch.pause();
                 gnpyModule_->takeSnapshot(simTime(), fwdId, "allocation", evalResult.amplifiersOptimized, evalResult.edfaChanges,
                                           evalResult.saturationEvents, evalResult.agcIterations, evalResult.agcMaxGainChangeDb);
             }
 
             QoTUpdateResult qotResult = evalResult.networkResult;
             gnpyModule_->recordQoTVectors();
+            stopwatch.resume();
 
-            // the controller acts on GNPy results only when it is allowed to (gnpyAffectsRouting)
+            // the controller acts on GNPy results only when it is allowed to (gnpyAffectsRouting);
+            // a new lightpath that is infeasible itself is refused below, so it degrades no one
+            bool selfFeasible = (!gnpyModule_->hasLightpath(fwdId) || gnpyModule_->isFeasible(fwdId))
+                             && (!gnpyModule_->hasLightpath(bwdId) || gnpyModule_->isFeasible(bwdId));
             GnpyModule::DegradationResult degradation;
-            if (gnpyModule_->affectsRouting())
+            if (gnpyModule_->affectsRouting() && selfFeasible)
                 degradation = gnpyModule_->applyDegradationPolicy(fwdId, qotResult);
             // the controller tears them down: devices, spectrum and service record
             tornDown_.insert(tornDown_.end(), degradation.teardownIds.begin(), degradation.teardownIds.end());
@@ -189,6 +227,7 @@ bool QoTEvaluator::admit(int demandId, const std::string &src, const std::string
                 allocator.release(demandId);
 
                 gnpyModule_->evaluateNetwork();
+                stopwatch.pause();
                 gnpyModule_->takeSnapshot(simTime(), fwdId, "rollback");
                 gnpyModule_->recordQoTVectors();
                 return false;
@@ -209,7 +248,14 @@ bool QoTEvaluator::admit(int demandId, const std::string &src, const std::string
             EV << "[GNPy] Path INFEASIBLE → undoing slot allocation for demand " << demandId << " - Fallback triggered\n";
             gnpyModule_->removeLightpath(fwdId);
             gnpyModule_->removeLightpath(bwdId);
+            // the established lightpaths return to their state without it
+            gnpyModule_->evaluateNetwork();
+            stopwatch.pause();
+            gnpyModule_->takeSnapshot(simTime(), fwdId, "rollback");
+            gnpyModule_->recordQoTVectors();
         }
+
+        stopwatch.pause();   // the decision is taken
 
         if (mlShadowEnabled_) {
             optical_network::ml::CandidateFeatures feat = candidateFeatures(rateGbps, lp);
@@ -244,6 +290,7 @@ bool QoTEvaluator::admit(int demandId, const std::string &src, const std::string
             tStart = std::chrono::high_resolution_clock::now();
 
         double prob = optical_network::ml::MLBridge::getInstance().predictFeasibility(feat);
+        stopwatch.pause();
 
         if (mlRecordTiming_) {
             auto tEnd = std::chrono::high_resolution_clock::now();

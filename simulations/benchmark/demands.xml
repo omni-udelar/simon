@@ -1,0 +1,13 @@
+<!-- The smallest size, a 2x2 grid with 4 ports per node: benchmark.py demands_xml(4, 4) -->
+<config>
+    <timeConfig startTime="0">
+        <demand id="1" src="transponder[0].0" dst="transponder[1].2" rateGbps="100" />
+        <demand id="2" src="transponder[0].1" dst="transponder[2].3" rateGbps="100" />
+        <demand id="3" src="transponder[1].0" dst="transponder[2].2" rateGbps="100" />
+        <demand id="4" src="transponder[1].1" dst="transponder[3].3" rateGbps="100" />
+        <demand id="5" src="transponder[2].0" dst="transponder[3].2" rateGbps="100" />
+        <demand id="6" src="transponder[2].1" dst="transponder[0].3" rateGbps="100" />
+        <demand id="7" src="transponder[3].0" dst="transponder[0].2" rateGbps="100" />
+        <demand id="8" src="transponder[3].1" dst="transponder[1].3" rateGbps="100" />
+    </timeConfig>
+</config>

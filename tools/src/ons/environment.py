@@ -163,7 +163,8 @@ def clear_raw_output() -> None:
 
 
 def library() -> Path | None:
-    found = sorted((root() / "out").glob("*/src/liboptical_network*.so"))
+    """The release build, or the debug one if it is the only one: opp_env's build_simon makes both."""
+    found = sorted((root() / "out").glob("*/src/liboptical_network*.so"), key=lambda p: p.stem.endswith("_dbg"))
     return found[0] if found else None
 
 

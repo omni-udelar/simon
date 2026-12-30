@@ -13,7 +13,7 @@ import optical_network.common.OpticalGrid;
 
 import inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator;
 import inet.node.inet.StandardHost;
-import inet.node.ethernet.Eth10G;
+import inet.node.ethernet.EthernetLink;
 
 network TestOTN
 {
@@ -65,7 +65,7 @@ network TestOTN
         trafficGenerator.trafficOut --> controller.trafficIn;
         
         for i=0..numClients-1 {
-            hostA[i].ethg++ <--> Eth10G <--> transponder[0].ethg[i];
+            hostA[i].ethg++ <--> EthernetLink { datarate = default(10Gbps); } <--> transponder[0].ethg[i];
         }
 
         transponder[0].lineOut[0] --> roadm[0].add[0];
@@ -78,7 +78,7 @@ network TestOTN
         transponder[1].lineIn[0] <-- roadm[1].drop[0];
 
         for i=0..numClients-1 {
-            transponder[1].ethg[i] <--> Eth10G <--> hostB[i].ethg++;
+            transponder[1].ethg[i] <--> EthernetLink { datarate = default(10Gbps); } <--> hostB[i].ethg++;
         }
 
         controller.control[0] <--> roadm[0].control;

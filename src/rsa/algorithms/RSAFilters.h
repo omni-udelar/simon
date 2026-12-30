@@ -23,4 +23,7 @@ public:
      * Returns start index, or -1 if none found.
      */
     static int findContiguousSlots(const std::bitset<NUM_SPECTRAL_SLOTS>& slots, int slotsNeeded);
+
+    /** True when slots [start, start + count) exist and are all free. */
+    static bool slotsFree(const std::bitset<NUM_SPECTRAL_SLOTS>& slots, int start, int count);
 };

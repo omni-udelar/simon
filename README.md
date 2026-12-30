@@ -108,6 +108,23 @@ opp_run -u Cmdenv -n src:simulations:$INET_ROOT/src \
     -f simulations/brittany/omnetpp.ini -c MultiService2
 ```
 
+`simulations/uc1/` shows an interfering lightpath that breaks a running service, what its UDP and TCP clients see, and how the controller retunes it (`-c InterfererRetune`).
+
+`simulations/ml_admission/` trains two classifiers on GNPy's results and compares them with GNPy in lightpath admission. One command runs the whole study and writes its report:
+
+```bash
+python simulations/ml_admission/ml_admission.py
+```
+
+`simulations/benchmark/` measures what a run costs (real time, CPU, memory) as lightpaths and client traffic grow, and how long each QoT check takes. The default sweep takes hours; `--help` shows how to shorten it:
+
+```bash
+python simulations/benchmark/benchmark.py
+```
+
+It writes a report and the time series of each run to `results/benchmark/<date>/`.
+Any network gets the same time series with a `PerformanceMonitor` submodule (`src/common/PerformanceMonitor.ned`).
+
 ## Building your own scenario
 
 **Demands.** An XML file lists when each service is requested and released:
@@ -133,7 +150,7 @@ See the [demand file reference](docs/demands.md).
 *.controller.restorationEnabled = true
 ```
 
-`RmsaController` provisions services. `AdaptiveController` adds restoration and service-state tracking.
+`RmsaController` provisions services. `AdaptiveController` adds restoration, service-state tracking, and retuning of the services that fail for QoT (`qotReaction`).
 To add your own, extend one of them and declare it `like IController`.
 
 **Faults.** Use INET's `ScenarioManager` to change a fiber during the run. `disabled` cuts it, and `attenuationPerKm` degrades it:

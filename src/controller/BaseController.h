@@ -41,6 +41,7 @@ class BaseController : public cSimpleModule, public ISouthboundListener
         std::string dst;
         double rateGbps = 0.0;
         double targetWidthGHz = 0.0;
+        int startSlot = -1;                      // channel the controller picked for a retune, -1 = first fit
         simtime_t maxDelay = SIMTIME_ZERO;      // propagation delay bound, 0 = none
         std::vector<std::string> pinnedRoute;    // route chosen by an operator, empty = the controller's choice
         bool up = false;                         // currently has a lightpath

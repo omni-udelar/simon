@@ -50,3 +50,16 @@ def test_tributary_slot_mismatch_delivers_nothing(sim):
     sent, received, dropped = _udp(run)
     assert sent > 0 and dropped == 0
     assert received == 0
+
+
+def test_an_overload_above_the_lightpath_rate_stays_in_its_odu(sim):
+    """125 Gbit/s into one ODU0 of a 100G lightpath for 5 ms, next to a client within its own ODU0."""
+    run = sim("ClientOverLightpathRate")
+    sent, received, dropped = _udp(run, 0)
+    assert sent == received > 0 and dropped == 0, "the other client loses nothing"
+
+    sent, received, dropped = _udp(run, 1)
+    assert sent * 1250 * 8 / 0.005 > 100e9, "offered above the lightpath's rate"
+    assert sent == received + dropped, "the excess is dropped at the ODU, not before it"
+    # the ODU0's capacity over the burst, and the queue (50 frames) it still holds at the end
+    assert received == pytest.approx(ODU0_PAYLOAD_BPS * 0.005 / ((1296 + GFP_F_HEADER_B) * 8) + 50, abs=3)

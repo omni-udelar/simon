@@ -12,7 +12,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 
-RATE_GBPS_VALUES = [10, 20, 50, 100, 200, 500, 1000]
+# The line rates of the built-in OpenROADM modes: the controller serves no other without a mode catalogue
+RATE_GBPS_VALUES = [100, 200, 300, 400]
 
 
 def read_transponders(ned_file: Path):

@@ -209,3 +209,5 @@ ons infer --topology TestML --demands 001 --model ml/models/external/<name>
 ```bash
 pytest ml/tests
 ```
+
+They need no simulator run: `tests/conftest.py` builds a synthetic dataset in a temporary `LIGHTPATH_CLF_HOME`.

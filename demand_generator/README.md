@@ -19,11 +19,10 @@ demand-generator --ned ../topologies/ned/TestML.ned --seed 7 --arrival-rate 5 --
 | `--holding-time`, `-t` | 8 | Mean lifetime of each lightpath, in seconds |
 | `--demands-dir` | `<home>/demands` | Where to save the demands |
 
-Each demand gets a random pair of transponders and a random rate from `[10, 20, 50, 100, 200, 500, 1000]` Gb/s.
+Each demand gets a random pair of transponders and a random rate from `[100, 200, 300, 400]` Gb/s.
 
-The controller only serves a rate that an operational mode has exactly.
-With the built-in OpenROADM modes (100, 200, 300 and 400 Gb/s) the other rates are rejected.
-To serve them, load modes with those rates through the controller's `modeCatalog`.
+These are the rates of the built-in OpenROADM modes: the controller only serves a rate that an operational mode has exactly.
+To use others, change `RATE_GBPS_VALUES` in `generator.py` and load modes with those rates through the controller's `modeCatalog`.
 
 ## Output
 
@@ -55,9 +54,9 @@ seed: 42
 duration: 100.0
 arrival_rate: 2.0
 holding_time: 8.0
-rates_gbps: [10, 20, 50, 100, 200, 500, 1000]
+rates_gbps: [100, 200, 300, 400]
 transponders: ["transponder_1", "transponder_2", "…"]
-demands: 186
+demands: 201
 ```
 
 Generated folders are not versioned.

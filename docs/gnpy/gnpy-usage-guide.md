@@ -137,10 +137,23 @@ A new channel can also make lightpaths that were already up infeasible.
 |---|---|
 | `log-only` (default) | Logs a warning |
 | `block-new` | Rejects the option being tried |
-| `tear-down-weakest` | Tears down the demand with the lowest margin in the network, unless it is the new one |
+| `tear-down-weakest` | Tears down the established demand with the lowest margin among those the new channel made infeasible |
 
 The last two need `gnpyAffectsRouting = true`; without it the run stops with an error.
 None of this applies to explicit lightpaths, which are always deployed as given.
+
+### Reacting to a QoT failure
+
+`AdaptiveController` can also move a service whose receiver reports a QoT failure, without reading GNPy:
+
+```ini
+**.controller.typename = "AdaptiveController"
+*.controller.qotReaction = "retune"
+```
+
+It releases the lightpath and sets it up again on the free channel of its route farthest from the occupied spectrum.
+`qotReactionDelay` and `reconfigurationDelay` set how long that takes.
+`simulations/uc1/` shows it: an interfering lightpath breaks a running service, and the controller retunes it.
 
 ## Amplifier gains
 

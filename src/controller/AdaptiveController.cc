@@ -5,15 +5,19 @@
 #include "controller/AdaptiveController.h"
 #include "rsa/OperationalMode.h"
 #include "rsa/algorithms/PathFinder.h"
+#include "rsa/algorithms/RSAFilters.h"
 
 #include <algorithm>
 #include <cstdlib>
+#include <cstring>
 
 Define_Module(AdaptiveController);
 
 AdaptiveController::~AdaptiveController()
 {
     cancelAndDelete(restorationTimer_);
+    for (auto &[timer, id] : retuneTimers_)
+        cancelAndDelete(timer);
 }
 
 void AdaptiveController::initialize()
@@ -35,6 +39,15 @@ void AdaptiveController::initialize()
             throw cRuntimeError("AdaptiveController: minimumOsnrMargins entry '%s' is not <operational mode>=<dB>", entry.c_str());
         minimumOsnrMargins_[entry.substr(0, eq)] = std::stod(entry.substr(eq + 1));
     }
+    std::string reaction = par("qotReaction").stdstringValue();
+    if (reaction != "none" && reaction != "retune")
+        throw cRuntimeError("AdaptiveController: unknown qotReaction '%s'", reaction.c_str());
+    retuneEnabled_ = reaction == "retune";
+    qotReactionDelay_ = par("qotReactionDelay");
+    reconfigurationDelay_ = par("reconfigurationDelay");
+    qotTurnUpTime_ = par("qotTurnUpTime");
+    retuneStartedSignal_ = registerSignal("retuneStarted");
+    retuneCompletedSignal_ = registerSignal("retuneCompleted");
     qot_.setEvaluationListener([this]() { updateServiceStates(); });
 }
 
@@ -45,6 +58,19 @@ void AdaptiveController::handleMessage(cMessage *msg)
         demandIds.swap(pendingRestoration_);
         for (int id : demandIds)
             reroute(id, "restoration");
+        updateServiceStates();
+        return;
+    }
+    auto retune = retuneTimers_.find(msg);
+    if (retune != retuneTimers_.end()) {
+        int demandId = retune->second;
+        retuneTimers_.erase(retune);
+        bool start = strcmp(msg->getName(), "retuneStart") == 0;
+        delete msg;
+        if (start)
+            startRetune(demandId);
+        else
+            completeRetune(demandId);
         updateServiceStates();
         return;
     }
@@ -65,6 +91,8 @@ bool AdaptiveController::handleRequest(cXMLElement *request)
         services_.erase(id);
         if (tag == "offDemand")
             pendingRestoration_.erase(id);
+        else
+            establishedAt_[id] = simTime();
     }
     return RmsaController::handleRequest(request);
 }
@@ -95,6 +123,102 @@ void AdaptiveController::onInterfaceStateChange(const std::string &nodeId, const
     else
         failed.erase(receiver);
     updateServiceStates();
+    // a failure at turn-up is a provisioning failure (the lightpath never worked): not retuned
+    if (retuneEnabled_ && state == OperationalState::OutOfService && simTime() - establishedAt_[demandId] >= qotTurnUpTime_)
+        scheduleRetune(demandId);
+}
+
+// ---------------------------------------------------------------------------
+// QoT reaction: retune a service whose receiver cannot decode it
+// ---------------------------------------------------------------------------
+
+void AdaptiveController::scheduleRetune(int demandId)
+{
+    if (retuning_.count(demandId))
+        return;
+    retuning_.insert(demandId);
+    cMessage *timer = new cMessage("retuneStart");
+    retuneTimers_[timer] = demandId;
+    scheduleAfter(qotReactionDelay_, timer);
+}
+
+void AdaptiveController::startRetune(int demandId)
+{
+    auto it = demands_.find(demandId);
+    // released, or the receiver recovered during the hold-off
+    if (it == demands_.end() || !it->second.up || services_[demandId].failedReceivers.empty()) {
+        retuning_.erase(demandId);
+        return;
+    }
+    DemandSpec &spec = it->second;
+    teardown(demandId);
+    qot_.evaluate(demandId, "teardown");
+
+    // the farthest free channel on the route the RSA chooses (first fit gives the path)
+    spec.startSlot = -1;
+    std::vector<Option> options = computeOptions(spec);
+    int slot = options.empty() ? -1 : farthestFreeChannel(RSAFilters::getAvailableSlots(options.front().path), options.front().slotsUsed);
+    spec.startSlot = slot;
+
+    // the receivers' reports belong to the old channel
+    services_[demandId].failedReceivers.clear();
+    services_[demandId].berTcaReceivers.clear();
+
+    EV_WARN << "[AdaptiveController] Demand " << demandId << ": QoT failure, retuning to slot " << slot << " in "
+            << reconfigurationDelay_ << "\n";
+    logTopologyEvent("controller", "demand " + std::to_string(demandId), "qot-reaction", "", nullptr, -1,
+                     "retune to slot " + std::to_string(slot), {demandId}, "service");
+    emit(retuneStartedSignal_, (long)demandId);
+    cMessage *timer = new cMessage("retuneComplete");
+    retuneTimers_[timer] = demandId;
+    scheduleAfter(reconfigurationDelay_, timer);
+}
+
+void AdaptiveController::completeRetune(int demandId)
+{
+    retuning_.erase(demandId);
+    auto it = demands_.find(demandId);
+    if (it == demands_.end())
+        return;
+    DemandSpec &spec = it->second;
+    std::vector<Option> options = computeOptions(spec);
+    if (options.empty()) {   // the channel was taken meanwhile: first fit
+        spec.startSlot = -1;
+        options = computeOptions(spec);
+    }
+    spec.startSlot = -1;     // a later reroute chooses again
+    if (options.empty()) {
+        spec.lastResult = "noPath";
+        EV_WARN << "[AdaptiveController] Demand " << demandId << ": retune found no channel -> DOWN\n";
+        return;
+    }
+    establish(demandId, options.front(), "retune");
+    EV_WARN << "[AdaptiveController] Demand " << demandId << " retuned to slot " << options.front().startSlot << "\n";
+    emit(retuneCompletedSignal_, (long)demandId);
+}
+
+void AdaptiveController::establish(int demandId, const Option &option, const char *trigger)
+{
+    RmsaController::establish(demandId, option, trigger);
+    establishedAt_[demandId] = simTime();
+}
+
+int AdaptiveController::farthestFreeChannel(const std::bitset<NUM_SPECTRAL_SLOTS> &avail, int n)
+{
+    int best = -1, bestDistance = -1;
+    for (int start = 0; start + n <= NUM_SPECTRAL_SLOTS; start++) {
+        if (!RSAFilters::slotsFree(avail, start, n))
+            continue;
+        int distance = NUM_SPECTRAL_SLOTS;   // to the nearest occupied slot
+        for (int s = 0; s < NUM_SPECTRAL_SLOTS; s++)
+            if (!avail.test(s))
+                distance = std::min(distance, s < start ? start - s : s - (start + n - 1));
+        if (distance > bestDistance) {
+            bestDistance = distance;
+            best = start;
+        }
+    }
+    return best;
 }
 
 int AdaptiveController::demandReceivingAt(const std::string &nodeId, const std::string &interfaceName) const

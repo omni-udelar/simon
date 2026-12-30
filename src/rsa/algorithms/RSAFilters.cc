@@ -35,6 +35,15 @@ RSAFilters::getAvailableSlots(const CandidatePath &path) {
   return avail;
 }
 
+bool RSAFilters::slotsFree(const std::bitset<NUM_SPECTRAL_SLOTS> &slots, int start, int count) {
+  if (start < 0 || count <= 0 || start + count > NUM_SPECTRAL_SLOTS)
+    return false;
+  for (int j = 0; j < count; j++)
+    if (!slots.test(start + j))
+      return false;
+  return true;
+}
+
 int RSAFilters::findContiguousSlots(
     const std::bitset<NUM_SPECTRAL_SLOTS> &slots, int slotsNeeded) {
   if (slotsNeeded <= 0)

@@ -751,21 +751,25 @@ GnpyModule::DegradationResult GnpyModule::applyDegradationPolicy(int triggeringD
                 << " existing lightpath(s)" << std::endl;
         result.rejectTriggering = true;
     } else if (policy == "tear-down-weakest") {
+        // Candidates: the established lightpaths the new one pushed below their threshold
         int worstId = -1;
         double worstMargin = 1e9;
         int decodedTriggering = decodeDemandId(triggeringDemandId);
 
-        for (const auto &[id, lp] : networkQoTState_.activeLightpaths) {
-            double margin = lp.modeQoT.marginDb;
+        for (int id : qotResult.degradedIds) {
+            auto it = networkQoTState_.activeLightpaths.find(id);
+            if (it == networkQoTState_.activeLightpaths.end() || decodeDemandId(id) == decodedTriggering)
+                continue;
+            double margin = it->second.modeQoT.marginDb;
             if (margin < worstMargin) {
                 worstMargin = margin;
                 worstId = id;
             }
         }
 
-        if (worstId >= 0 && decodeDemandId(worstId) != decodedTriggering) {
+        if (worstId >= 0) {
             EV_WARN << "[GNPy DEGRADATION] Tearing down weakest lightpath " << worstId
-                    << " (GSNR margin=" << worstMargin << " dB)" << std::endl;
+                    << " (OSNR margin=" << worstMargin << " dB)" << std::endl;
             // the demand goes as a whole: both of its directions
             int worstDemand = decodeDemandId(worstId);
             for (int direction : {0, 1})

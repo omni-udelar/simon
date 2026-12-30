@@ -15,7 +15,8 @@ std::vector<RSASelector::ViableOption> RSA_Dijkstra::calculateOptions(const std:
                                                                       const std::string &dst,
                                                                       double rateGbps,
                                                                       double targetWidthGHz,
-                                                                      const std::set<std::string> &modes)
+                                                                      const std::set<std::string> &modes,
+                                                                      int pinnedSlot)
 {
     // Parse optional line-port constraints (e.g. "transponder[0].1")
     auto srcSpec = PathFinder::parseNodePortSpec(src);
@@ -111,7 +112,8 @@ std::vector<RSASelector::ViableOption> RSA_Dijkstra::calculateOptions(const std:
                     continue;
 
                 std::bitset<NUM_SPECTRAL_SLOTS> avail = RSAFilters::getAvailableSlots(path);
-                int startSlot = RSAFilters::findContiguousSlots(avail, slotsNeeded);
+                int startSlot = pinnedSlot < 0 ? RSAFilters::findContiguousSlots(avail, slotsNeeded)
+                                               : (RSAFilters::slotsFree(avail, pinnedSlot, slotsNeeded) ? pinnedSlot : -1);
 
                 if (startSlot >= 0) {
                     RSASelector::ViableOption option;

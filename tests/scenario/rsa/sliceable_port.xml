@@ -1,0 +1,12 @@
+<config>
+    <timeConfig startTime="0">
+        <demand id="1" src="a[0]" dst="b[0]" rateGbps="100" />
+    </timeConfig>
+    <!-- a[0] has one laser: it moves to this channel, and b[0] goes dark -->
+    <timeConfig startTime="2">
+        <demand id="2" src="a[0]" dst="b[1]" rateGbps="100" />
+    </timeConfig>
+    <timeConfig startTime="4">
+        <demand id="3" src="a[1]" dst="b[0]" rateGbps="100" />
+    </timeConfig>
+</config>

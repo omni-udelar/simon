@@ -177,6 +177,7 @@ def test_client_of_the_infeasible_lightpath_gets_nothing(blind):
 def test_qot_aware_admission_rejects_the_demand_gnpy_finds_infeasible(admission):
     d = admission.decisions.set_index("demand_id")
     assert admission.accepted() == {1: True, 2: False}
+    assert admission.controller["qotDecisionTime:count"] >= 2, "every candidate GNPy checks is timed"
     assert d.loc[2, "rejection_reason"] == "QOT_GNPY"
     assert d.loc[2, "options_tried"] == 2, "both 200G modes are tried"
     c = admission.controller

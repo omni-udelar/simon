@@ -24,6 +24,7 @@ class RmsaController : public BaseController
 {
   protected:
     RSA_Dijkstra rsa;
+    simsignal_t qotDecisionTimeSignal_;
 
     virtual void initialize() override;
 

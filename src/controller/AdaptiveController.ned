@@ -36,6 +36,23 @@ simple AdaptiveController extends RmsaController like IController
         // separated by spaces. A mode not listed has no TCA and is never degraded.
         string minimumOsnrMargins = default("");
 
+        // QoT reaction, opt-in ("none" keeps the lightpath in place). "retune": when a receiver reports
+        // its OTSi interface out of service (cause qot), the service is moved, break before make, to the
+        // free channel of its route farthest from the occupied spectrum. The decision reads the nodes'
+        // reports and the controller's spectrum database only, no QoT model.
+        string qotReaction = default("none");
+        double qotReactionDelay @unit(s) = default(0s);      // report to reaction (detection, decision)
+        // Teardown to set-up of the retuned lightpath: laser tuning, WSS reconfiguration and power
+        // settling, lumped into one delay during which the service has no lightpath
+        double reconfigurationDelay @unit(s) = default(0s);
+        // A failure reported within this time of a lightpath's set-up is a turn-up (provisioning)
+        // failure: the lightpath never carried the service, and it is not retuned
+        double qotTurnUpTime @unit(s) = default(1s);
+        @signal[retuneStarted](type=long);      // demand id: torn down to be retuned
+        @signal[retuneCompleted](type=long);    // demand id: set up on its new channel
+        @statistic[retuneStarted](title="Retunes started"; source=retuneStarted; record=count,vector);
+        @statistic[retuneCompleted](title="Retunes completed"; source=retuneCompleted; record=count,vector);
+
         // exceeded-attenuation-crossing-warning (OpenROADM): raised on a span whose measured loss comes
         // within this of its engineered-spanloss (engineered - current < threshold); cleared otherwise.
         // The span losses come from the nodes' OSC power PMs.

@@ -13,7 +13,9 @@ namespace py = pybind11;
 namespace optical_network {
 namespace ml {
 
-static std::unique_ptr<py::scoped_interpreter> s_ml_interpreter;
+// Never destroyed, like GnpyBridge's: finalizing the interpreter from a static destructor
+// crashed at program exit, when pybind11's internals were already gone.
+static py::scoped_interpreter *s_ml_interpreter = nullptr;
 
 struct MLBridge::Impl {
     py::module_ module;
@@ -45,7 +47,7 @@ void MLBridge::initialize(const std::string &scriptDir,
 
     // Start embedded Python interpreter if not already started
     if (!Py_IsInitialized()) {
-        s_ml_interpreter = std::make_unique<py::scoped_interpreter>();
+        s_ml_interpreter = new py::scoped_interpreter();
     }
 
     py::gil_scoped_acquire gil;

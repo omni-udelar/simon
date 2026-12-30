@@ -163,6 +163,10 @@ Each entry: what the model simplifies, and where. The same statement MUST also b
   mode's rate: the OTU then offers more tributary slots than the line carries. OTUCn-M sub-rates are not modeled.
 - An OTU rate configured in `otnConfig` that differs from the operational mode's is replaced by the mode's (the
   line sets it), with a warning.
+- The line port of a sliceable transponder accepts several lightpaths, but has one laser and one receiver, on the
+  channel provisioned last: a new service on the port leaves the far ends of the earlier ones without light. Sliceable
+  transponders therefore raise no `portLossOfLight` (`OpticalDestreamingReceiver.lossOfLightAlarm`), and client traffic
+  crosses only the last lightpath. A fiber cut is still reported at the end of its span (`lossOfSignal`).
 
 ### OTN — `src/xponder/otn/`, `src/xponder/controlplane/TransceiverControlPlaneFix.cc`
 
@@ -174,6 +178,9 @@ Each entry: what the model simplifies, and where. The same statement MUST also b
   the 100 ppm tolerances are not modeled.
 - Low-order ODUs are paced at their own rate, so the high-order ODU adds no serialization (time-division
   multiplexing); frames of different ODUs then queue only at the transmitter.
+- Client ports reach the ODU classifier through one shared Ethernet link (`OpticalTransponder.switchDatarate`, 800 Gbit/s),
+  where a real transponder maps each port to its ODU directly. Clients are isolated by their ODUs only while their
+  total rate stays below it.
 - Ethernet only: no SDH, Fibre Channel, SDI or other CBR clients, no ODUflex(FlexE), no ODU25/ODU50 as low-order
   ODUs, no 2.5G tributary slots (OPU2/OPU3 use 1.25G slots, PT 21), no ODU cross-connects or TCM.
 - The receiver demultiplexes by TPN and drops frames whose announced ODU or tributary slots differ from its own

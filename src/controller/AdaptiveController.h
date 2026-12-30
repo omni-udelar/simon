@@ -97,6 +97,7 @@ class AdaptiveController : public RmsaController
     /// Provisions the receivers' pre-FEC BER TCA from the mode's minimum OSNR margin
     virtual void provisionSteps(std::vector<PathStep> &steps) override;
     virtual void onSpanLossChange(Link *link, int span, const SpanLoss &loss) override;
+    virtual void establish(int demandId, const Option &option, const char *trigger = "reroute") override;
 
     // --- Restoration ---
     /// Schedule the restoration of these demands (after restorationDelay)
@@ -106,6 +107,16 @@ class AdaptiveController : public RmsaController
     /// Tear down the demand's lightpath (if any) and route it again within its bound, on its
     /// pinned route if any. keepIfNoneFits: a healthy lightpath is left in place when no path fits
     virtual bool reroute(int demandId, const char *reason, bool keepIfNoneFits = false);
+
+    // --- QoT reaction ---
+    /// Schedules the retune of a demand whose receiver reported a QoT failure (qotReaction = "retune")
+    void scheduleRetune(int demandId);
+    /// Tears the demand down and picks its new channel; set-up follows after reconfigurationDelay
+    void startRetune(int demandId);
+    /// Sets the demand up on the channel startRetune picked
+    void completeRetune(int demandId);
+    /// First slot of the free channel of n slots on the path farthest from any occupied slot, or -1
+    static int farthestFreeChannel(const std::bitset<NUM_SPECTRAL_SLOTS> &avail, int n);
 
     // --- Service state ---
     /// Recompute every demand's service state; emit and log the ones that changed
@@ -120,6 +131,16 @@ class AdaptiveController : public RmsaController
     simtime_t restorationDelay_;
     simsignal_t demandRestoredSignal_;
     simsignal_t restorationFailedSignal_;
+
+    bool retuneEnabled_ = false;
+    simtime_t qotReactionDelay_;
+    simtime_t reconfigurationDelay_;
+    simtime_t qotTurnUpTime_;
+    std::map<int, simtime_t> establishedAt_;   // set-up time of each demand's current lightpath
+    std::map<cMessage *, int> retuneTimers_;   // pending retune step -> demand id
+    std::set<int> retuning_;
+    simsignal_t retuneStartedSignal_;
+    simsignal_t retuneCompletedSignal_;
 
     std::map<int, ServiceStatus> services_;
     std::map<std::string, double> minimumOsnrMargins_;   // by operational mode

@@ -40,6 +40,7 @@ void OpticalDestreamingReceiver::initialize(int stage)
         preFecBerLimit = &par("preFecBerLimit");
         preFecBerTcaHigh = &par("preFecBerTcaHigh");
         preFecBerTcaLow = &par("preFecBerTcaLow");
+        lossOfLightAlarm_ = par("lossOfLightAlarm");
         frequencyTolerance_ = par("frequencyTolerance").doubleValue() * 1e-3;  // GHz -> THz
 
 #ifdef GNPY_INTEGRATION
@@ -104,6 +105,11 @@ bool OpticalDestreamingReceiver::hasLightInWindow() const
 
 void OpticalDestreamingReceiver::updateLossOfLight()
 {
+    // Simplification: the line port of a sliceable transponder has one laser and one receiver,
+    // on the channel provisioned last. Setting up or releasing a service moves the laser off the
+    // port's other lightpaths, whose far ends go dark although nothing failed.
+    if (!lossOfLightAlarm_)
+        return;
     if (hasLightInWindow()) {
         if (lossOfLightRaised_)
             emitLossOfLight(false);

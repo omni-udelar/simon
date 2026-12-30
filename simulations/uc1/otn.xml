@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- UC1: clients are 10GbE ports carried transparently in an ODU2e (CBR, G.709 17.2.4), but the
+     data client, whose frames go by GFP-F into an ODU0 (1.239 Gbit/s payload);
+     three ODUs per line port (ODU id = 3 x port + i). Line port 4, the victim, multiplexes three
+     clients in its OTUC4: video (client port 4), data (6) and the TCP transfer (7). -->
+<otnConfig>
+  <ODU id="0"><rate>ODU2e</rate><parent-otu>0</parent-otu><client-port>0</client-port></ODU>
+  <ODU id="3"><rate>ODU2e</rate><parent-otu>1</parent-otu><client-port>1</client-port></ODU>
+  <ODU id="6"><rate>ODU2e</rate><parent-otu>2</parent-otu><client-port>2</client-port></ODU>
+  <ODU id="9"><rate>ODU2e</rate><parent-otu>3</parent-otu><client-port>3</client-port></ODU>
+  <ODU id="12"><rate>ODU2e</rate><parent-otu>4</parent-otu><client-port>4</client-port></ODU>
+  <ODU id="13"><rate>ODU0</rate><parent-otu>4</parent-otu><client-port>6</client-port></ODU>
+  <ODU id="14"><rate>ODU2e</rate><parent-otu>4</parent-otu><client-port>7</client-port></ODU>
+  <ODU id="15"><rate>ODU2e</rate><parent-otu>5</parent-otu><client-port>5</client-port></ODU>
+</otnConfig>

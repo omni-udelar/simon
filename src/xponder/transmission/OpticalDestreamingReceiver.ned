@@ -32,6 +32,10 @@ simple OpticalDestreamingReceiver extends StreamingReceiverBase
         double preFecBerTcaHigh = default(0) @mutable; // TCA raised above it; 0: no TCA
         double preFecBerTcaLow = default(0) @mutable;  // TCA cleared below it
 
+        // portLossOfLight alarm of the line port. Off on sliceable transponders: their port carries several
+        // lightpaths with one laser, so the channel a receiver watches goes dark without a fault.
+        bool lossOfLightAlarm = default(true);
+
         @signal[opticalAlarm];       // OpticalAlarmEvent: portLossOfLight on the line port
         @signal[opticalStateChange]; // OpticalStateEvent: operational state of the OTSi interface
         @signal[opticalTca];         // OpticalTcaEvent: pre-FEC BER crossed a TCA threshold
