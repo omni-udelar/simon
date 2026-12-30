@@ -1,0 +1,36 @@
+version: 1
+name: TestML
+description: "Test network of the ML block: 4 core OXCs, 6 access ROADMs, 80 km spans"
+
+# The order of nodes and links is that of the hand-written TestML.ned this file came
+# from. It is not cosmetic: it sets the order of the degrees of each node, and with it how
+# the RSA breaks ties between routes of equal length (here every span is 80 km). Changing
+# it changes the routes, and with them the dataset.
+
+nodes:
+  - {id: C1_Core, type: oxc}
+  - {id: C2_Core, type: oxc}
+  - {id: C3_Core, type: oxc}
+  - {id: C4_Core, type: oxc}
+  - {id: E1_Acceso, transponders: 1}
+  - {id: E2_Acceso, transponders: 1}
+  - {id: E3_Acceso, transponders: 1}
+  - {id: E4_Acceso, transponders: 1}
+  - {id: E5_Acceso, transponders: 1}
+  - {id: E6_Acceso, transponders: 1}
+
+links:
+  - {a: C1_Core, b: E4_Acceso, length_km: 80}
+  - {a: C1_Core, b: C2_Core, length_km: 80}
+  - {a: C1_Core, b: C4_Core, length_km: 160}
+  - {a: C1_Core, b: E1_Acceso, length_km: 80}
+  - {a: C4_Core, b: E5_Acceso, length_km: 160}
+  - {a: C4_Core, b: C3_Core, length_km: 160}
+  - {a: E6_Acceso, b: E5_Acceso, length_km: 80}
+  - {a: E6_Acceso, b: C3_Core, length_km: 80}
+  - {a: E1_Acceso, b: E2_Acceso, length_km: 80}
+  - {a: E5_Acceso, b: E4_Acceso, length_km: 80}
+  - {a: E3_Acceso, b: E2_Acceso, length_km: 80}
+  - {a: E3_Acceso, b: C3_Core, length_km: 80}
+  - {a: C3_Core, b: C2_Core, length_km: 80}
+  - {a: E2_Acceso, b: C2_Core, length_km: 80}

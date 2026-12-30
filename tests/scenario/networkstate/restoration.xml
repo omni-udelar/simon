@@ -1,0 +1,7 @@
+<config>
+    <timeConfig startTime="0">
+        <!-- on fiber 1, launched at -2 dBm; fiber 1 is cut at 0.5s -->
+        <demand id="1" src="trxA.0" dst="trxB.0" path="roadmA.0 roadmB" n="-236" m="4" mode="OR-W-100G-oFEC-31.6Gbd"
+                txPower="-2" />
+    </timeConfig>
+</config>

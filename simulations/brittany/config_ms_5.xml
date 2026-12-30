@@ -1,0 +1,173 @@
+<controllerTimes>
+
+<!-- ================================================================
+     Multi-service lifecycle on single link Lorient → Lannion
+     Progressive ramp-up with 130 demands in 8 phases.
+     All demands from trxLorient to trxLannion, mixed rates
+     (12.5, 50, 100, 200, 400 Gbps) to exercise different
+     modulation formats and slot widths.
+     ================================================================ -->
+
+<!-- Phase 1: 10 demands (IDs 1–10) -->
+<timeConfig startTime="0">
+    <demand id="1"  src="trxLorient.0" dst="trxLannion.0" rateGbps="50" />
+    <demand id="2"  src="trxLorient.1" dst="trxLannion.1" rateGbps="12.5" />
+    <demand id="3"  src="trxLorient.2" dst="trxLannion.2" rateGbps="12.5" />
+    <demand id="4"  src="trxLorient.3" dst="trxLannion.3" rateGbps="12.5" />
+    <demand id="5"  src="trxLorient.4" dst="trxLannion.4" rateGbps="12.5" />
+    <demand id="6"  src="trxLorient.5" dst="trxLannion.5" rateGbps="12.5" />
+    <demand id="7"  src="trxLorient.6" dst="trxLannion.6" rateGbps="12.5" />
+    <demand id="8"  src="trxLorient.7" dst="trxLannion.7" rateGbps="50" />
+    <demand id="9"  src="trxLorient.8" dst="trxLannion.8" rateGbps="50" />
+    <demand id="10" src="trxLorient.9" dst="trxLannion.9" rateGbps="12.5" />
+</timeConfig>
+
+<!-- Phase 2: 15 demands (IDs 11–25) -->
+<timeConfig startTime="0.2">
+    <demand id="11" src="trxLorient.10" dst="trxLannion.10" rateGbps="12.5" />
+    <demand id="12" src="trxLorient.11" dst="trxLannion.11" rateGbps="12.5" />
+    <demand id="13" src="trxLorient.12" dst="trxLannion.12" rateGbps="12.5" />
+    <demand id="14" src="trxLorient.13" dst="trxLannion.13" rateGbps="12.5" />
+    <demand id="15" src="trxLorient.14" dst="trxLannion.14" rateGbps="50" />
+    <demand id="16" src="trxLorient.15" dst="trxLannion.15" rateGbps="12.5" />
+    <demand id="17" src="trxLorient.16" dst="trxLannion.16" rateGbps="12.5" />
+    <demand id="18" src="trxLorient.17" dst="trxLannion.17" rateGbps="12.5" />
+    <demand id="19" src="trxLorient.18" dst="trxLannion.18" rateGbps="50" />
+    <demand id="20" src="trxLorient.19" dst="trxLannion.19" rateGbps="12.5" />
+    <demand id="21" src="trxLorient.20" dst="trxLannion.20" rateGbps="12.5" />
+    <demand id="22" src="trxLorient.21" dst="trxLannion.21" rateGbps="12.5" />
+    <demand id="23" src="trxLorient.22" dst="trxLannion.22" rateGbps="12.5" />
+    <demand id="24" src="trxLorient.23" dst="trxLannion.23" rateGbps="12.5" />
+    <demand id="25" src="trxLorient.24" dst="trxLannion.24" rateGbps="12.5" />
+</timeConfig>
+
+<!-- Phase 3: 15 demands (IDs 26–40) -->
+<timeConfig startTime="0.4">
+    <demand id="26" src="trxLorient.25" dst="trxLannion.25" rateGbps="12.5" />
+    <demand id="27" src="trxLorient.26" dst="trxLannion.26" rateGbps="12.5" />
+    <demand id="28" src="trxLorient.27" dst="trxLannion.27" rateGbps="12.5" />
+    <demand id="29" src="trxLorient.28" dst="trxLannion.28" rateGbps="12.5" />
+    <demand id="30" src="trxLorient.29" dst="trxLannion.29" rateGbps="12.5" />
+    <demand id="31" src="trxLorient.30" dst="trxLannion.30" rateGbps="50" />
+    <demand id="32" src="trxLorient.31" dst="trxLannion.31" rateGbps="50" />
+    <demand id="33" src="trxLorient.32" dst="trxLannion.32" rateGbps="12.5" />
+    <demand id="34" src="trxLorient.33" dst="trxLannion.33" rateGbps="12.5" />
+    <demand id="35" src="trxLorient.34" dst="trxLannion.34" rateGbps="12.5" />
+    <demand id="36" src="trxLorient.35" dst="trxLannion.35" rateGbps="12.5" />
+    <demand id="37" src="trxLorient.36" dst="trxLannion.36" rateGbps="12.5" />
+    <demand id="38" src="trxLorient.37" dst="trxLannion.37" rateGbps="12.5" />
+    <demand id="39" src="trxLorient.38" dst="trxLannion.38" rateGbps="50" />
+    <demand id="40" src="trxLorient.39" dst="trxLannion.39" rateGbps="12.5" />
+</timeConfig>
+
+<!-- Phase 4: 15 demands (IDs 41–55) -->
+<timeConfig startTime="0.6">
+    <demand id="41" src="trxLorient.40" dst="trxLannion.40" rateGbps="12.5" />
+    <demand id="42" src="trxLorient.41" dst="trxLannion.41" rateGbps="12.5" />
+    <demand id="43" src="trxLorient.42" dst="trxLannion.42" rateGbps="50" />
+    <demand id="44" src="trxLorient.43" dst="trxLannion.43" rateGbps="12.5" />
+    <demand id="45" src="trxLorient.44" dst="trxLannion.44" rateGbps="100" />
+    <demand id="46" src="trxLorient.45" dst="trxLannion.45" rateGbps="100" />
+    <demand id="47" src="trxLorient.46" dst="trxLannion.46" rateGbps="100" />
+    <demand id="48" src="trxLorient.47" dst="trxLannion.47" rateGbps="100" />
+    <demand id="49" src="trxLorient.48" dst="trxLannion.48" rateGbps="50" />
+    <demand id="50" src="trxLorient.49" dst="trxLannion.49" rateGbps="50" />
+    <demand id="51" src="trxLorient.50" dst="trxLannion.50" rateGbps="200" />
+    <demand id="52" src="trxLorient.51" dst="trxLannion.51" rateGbps="200" />
+    <demand id="53" src="trxLorient.52" dst="trxLannion.52" rateGbps="200" />
+    <demand id="54" src="trxLorient.53" dst="trxLannion.53" rateGbps="200" />
+    <demand id="55" src="trxLorient.54" dst="trxLannion.54" rateGbps="200" />
+</timeConfig>
+
+<!-- Phase 5: 20 demands (IDs 56–75) -->
+<timeConfig startTime="0.8">
+    <demand id="56" src="trxLorient.55" dst="trxLannion.55" rateGbps="50" />
+    <demand id="57" src="trxLorient.56" dst="trxLannion.56" rateGbps="50" />
+    <demand id="58" src="trxLorient.57" dst="trxLannion.57" rateGbps="200" />
+    <demand id="59" src="trxLorient.58" dst="trxLannion.58" rateGbps="200" />
+    <demand id="60" src="trxLorient.59" dst="trxLannion.59" rateGbps="200" />
+    <demand id="61" src="trxLorient.60" dst="trxLannion.60" rateGbps="12.5" />
+    <demand id="62" src="trxLorient.61" dst="trxLannion.61" rateGbps="12.5" />
+    <demand id="63" src="trxLorient.62" dst="trxLannion.62" rateGbps="12.5" />
+    <demand id="64" src="trxLorient.63" dst="trxLannion.63" rateGbps="12.5" />
+    <demand id="65" src="trxLorient.64" dst="trxLannion.64" rateGbps="12.5" />
+    <demand id="66" src="trxLorient.65" dst="trxLannion.65" rateGbps="12.5" />
+    <demand id="67" src="trxLorient.66" dst="trxLannion.66" rateGbps="12.5" />
+    <demand id="68" src="trxLorient.67" dst="trxLannion.67" rateGbps="12.5" />
+    <demand id="69" src="trxLorient.68" dst="trxLannion.68" rateGbps="12.5" />
+    <demand id="70" src="trxLorient.69" dst="trxLannion.69" rateGbps="12.5" />
+    <demand id="71" src="trxLorient.70" dst="trxLannion.70" rateGbps="12.5" />
+    <demand id="72" src="trxLorient.71" dst="trxLannion.71" rateGbps="12.5" />
+    <demand id="73" src="trxLorient.72" dst="trxLannion.72" rateGbps="12.5" />
+    <demand id="74" src="trxLorient.73" dst="trxLannion.73" rateGbps="12.5" />
+    <demand id="75" src="trxLorient.74" dst="trxLannion.74" rateGbps="12.5" />
+</timeConfig>
+
+<!-- Phase 6: 20 demands (IDs 76–95) -->
+<timeConfig startTime="1.0">
+    <demand id="76" src="trxLorient.75" dst="trxLannion.75" rateGbps="12.5" />
+    <demand id="77" src="trxLorient.76" dst="trxLannion.76" rateGbps="12.5" />
+    <demand id="78" src="trxLorient.77" dst="trxLannion.77" rateGbps="12.5" />
+    <demand id="79" src="trxLorient.78" dst="trxLannion.78" rateGbps="12.5" />
+    <demand id="80" src="trxLorient.79" dst="trxLannion.79" rateGbps="12.5" />
+    <demand id="81" src="trxLorient.80" dst="trxLannion.80" rateGbps="12.5" />
+    <demand id="82" src="trxLorient.81" dst="trxLannion.81" rateGbps="12.5" />
+    <demand id="83" src="trxLorient.82" dst="trxLannion.82" rateGbps="12.5" />
+    <demand id="84" src="trxLorient.83" dst="trxLannion.83" rateGbps="12.5" />
+    <demand id="85" src="trxLorient.84" dst="trxLannion.84" rateGbps="12.5" />
+    <demand id="86" src="trxLorient.85" dst="trxLannion.85" rateGbps="12.5" />
+    <demand id="87" src="trxLorient.86" dst="trxLannion.86" rateGbps="12.5" />
+    <demand id="88" src="trxLorient.87" dst="trxLannion.87" rateGbps="12.5" />
+    <demand id="89" src="trxLorient.88" dst="trxLannion.88" rateGbps="12.5" />
+    <demand id="90" src="trxLorient.89" dst="trxLannion.89" rateGbps="12.5" />
+    <demand id="91" src="trxLorient.90" dst="trxLannion.90" rateGbps="12.5" />
+    <demand id="92" src="trxLorient.91" dst="trxLannion.91" rateGbps="12.5" />
+    <demand id="93" src="trxLorient.92" dst="trxLannion.92" rateGbps="12.5" />
+    <demand id="94" src="trxLorient.93" dst="trxLannion.93" rateGbps="12.5" />
+    <demand id="95" src="trxLorient.94" dst="trxLannion.94" rateGbps="12.5" />
+</timeConfig>
+
+<!-- Phase 7: 20 demands (IDs 96–115) -->
+<timeConfig startTime="1.2">
+    <demand id="96" src="trxLorient.95" dst="trxLannion.95" rateGbps="12.5" />
+    <demand id="97" src="trxLorient.96" dst="trxLannion.96" rateGbps="12.5" />
+    <demand id="98" src="trxLorient.97" dst="trxLannion.97" rateGbps="12.5" />
+    <demand id="99" src="trxLorient.98" dst="trxLannion.98" rateGbps="12.5" />
+    <demand id="100" src="trxLorient.99" dst="trxLannion.99" rateGbps="12.5" />
+    <demand id="101" src="trxLorient.100" dst="trxLannion.100" rateGbps="12.5" />
+    <demand id="102" src="trxLorient.101" dst="trxLannion.101" rateGbps="12.5" />
+    <demand id="103" src="trxLorient.102" dst="trxLannion.102" rateGbps="12.5" />
+    <demand id="104" src="trxLorient.103" dst="trxLannion.103" rateGbps="12.5" />
+    <demand id="105" src="trxLorient.104" dst="trxLannion.104" rateGbps="12.5" />
+    <demand id="106" src="trxLorient.105" dst="trxLannion.105" rateGbps="12.5" />
+    <demand id="107" src="trxLorient.106" dst="trxLannion.106" rateGbps="12.5" />
+    <demand id="108" src="trxLorient.107" dst="trxLannion.107" rateGbps="12.5" />
+    <demand id="109" src="trxLorient.108" dst="trxLannion.108" rateGbps="12.5" />
+    <demand id="110" src="trxLorient.109" dst="trxLannion.109" rateGbps="12.5" />
+    <demand id="111" src="trxLorient.110" dst="trxLannion.110" rateGbps="12.5" />
+    <demand id="112" src="trxLorient.111" dst="trxLannion.111" rateGbps="12.5" />
+    <demand id="113" src="trxLorient.112" dst="trxLannion.112" rateGbps="12.5" />
+    <demand id="114" src="trxLorient.113" dst="trxLannion.113" rateGbps="12.5" />
+    <demand id="115" src="trxLorient.114" dst="trxLannion.114" rateGbps="12.5" />
+</timeConfig>
+
+<!-- Phase 8: 15 demands (IDs 116–130) -->
+<timeConfig startTime="1.4">
+    <demand id="116" src="trxLorient.115" dst="trxLannion.115" rateGbps="12.5" />
+    <demand id="117" src="trxLorient.116" dst="trxLannion.116" rateGbps="12.5" />
+    <demand id="118" src="trxLorient.117" dst="trxLannion.117" rateGbps="12.5" />
+    <demand id="119" src="trxLorient.118" dst="trxLannion.118" rateGbps="12.5" />
+    <demand id="120" src="trxLorient.119" dst="trxLannion.119" rateGbps="12.5" />
+    <demand id="121" src="trxLorient.120" dst="trxLannion.120" rateGbps="12.5" />
+    <demand id="122" src="trxLorient.121" dst="trxLannion.121" rateGbps="12.5" />
+    <demand id="123" src="trxLorient.122" dst="trxLannion.122" rateGbps="12.5" />
+    <demand id="124" src="trxLorient.123" dst="trxLannion.123" rateGbps="12.5" />
+    <demand id="125" src="trxLorient.124" dst="trxLannion.124" rateGbps="12.5" />
+    <demand id="126" src="trxLorient.125" dst="trxLannion.125" rateGbps="12.5" />
+    <demand id="127" src="trxLorient.126" dst="trxLannion.126" rateGbps="12.5" />
+    <demand id="128" src="trxLorient.127" dst="trxLannion.127" rateGbps="12.5" />
+    <demand id="129" src="trxLorient.128" dst="trxLannion.128" rateGbps="12.5" />
+    <demand id="130" src="trxLorient.129" dst="trxLannion.129" rateGbps="12.5" />
+</timeConfig>
+
+</controllerTimes>

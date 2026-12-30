@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.venv/
+# Artifacts of the runs: models, reports and datasets.
+#
+# They are anchored with a leading "/" on purpose. Without it, a pattern such as "models/"
+# does not mean "the models directory here" but "any directory called models at any
+# depth", and it hid the source package src/lightpath_clf/models/, which is code and is
+# versioned.
+/models/*
+/reports/
+# models/external/ is where models brought from outside go: nothing creates it, so it is
+# versioned empty. The models themselves are not. Git cannot re-include a file whose folder
+# is excluded, hence /models/* and not /models/.
+!/models/external/
+/models/external/*
+!/models/external/.gitkeep
+/dataset/

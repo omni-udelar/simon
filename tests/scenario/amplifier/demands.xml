@@ -1,0 +1,5 @@
+<config>
+    <timeConfig startTime="0">
+        <demand id="1" src="transponderA.0" dst="transponderB.0" rateGbps="100"/>
+    </timeConfig>
+</config>

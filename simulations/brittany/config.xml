@@ -1,0 +1,16 @@
+<controllerTimes>
+
+<!-- timeConfig at t=0: demand triggers RSA path computation + automatic GNPy QoT evaluation.
+     The controller runs Dijkstra to find the shortest path, assigns spectrum via first-fit,
+     then automatically builds the GNPy element chain from the discovered topology
+     (including inline EDFAs from BuildTopology) and evaluates GSNR feasibility. -->
+<timeConfig startTime="0">
+
+    <!-- Demand: Lannion -> Rennes, 100 Gbps
+         RSA path: trxLannion -> ROADM(Lannion) -> [Fiber+EDFAs] -> ROADM(Rennes) -> trxRennes
+         GNPy evaluates per-element GSNR evolution along the physical path. -->
+    <demand id="1" src="trxLannion.0" dst="trxRennes.0" rateGbps="100" />
+
+</timeConfig>
+
+</controllerTimes>

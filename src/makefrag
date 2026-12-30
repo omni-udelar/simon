@@ -1,0 +1,19 @@
+# src/makefrag
+#
+# Fragmento que opp_makemake incluye desde src/Makefile.
+
+# Que el target por defecto sea 'all' (compilar) y no 'makefiles',
+# para que el IDE no se confunda.
+.DEFAULT_GOAL := all
+
+all: msgheaders smheaders
+	@# Este target se completa con las reglas automáticas de OMNeT++
+
+# Acá vivía un target 'makefiles' con la ruta de Python cableada, que generaba un
+# src/Makefile que no linkeaba. La invocación real vive en un solo lugar —
+# makemakefiles.base, que deriva la versión de Python de sysconfig en vez de
+# cablearla — así que este target solo redirige.
+makefiles:
+	@echo "Este target no regenera nada. Desde la raíz del repositorio:"
+	@echo "    make -f makemakefiles"
+	@exit 1

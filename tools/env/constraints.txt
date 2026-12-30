@@ -1,0 +1,30 @@
+# Constraints of the Python environment. Read before adding pins: most would do nothing.
+#
+# Inside "opp_env shell", nix provides the numeric stack through PYTHONPATH, and ./setenv (or
+# the opp_env recipe) puts the venv's site-packages at the END of that variable, on purpose:
+# if a package is in both places, nix's wins. The venv adds only what nix does not have:
+# gnpy, scikit-learn and this project. The resulting environment:
+#
+#     from nix       numpy 2.4.4, scipy 1.17.1, pandas 2.3.3, matplotlib 3.10.9
+#     from the venv  gnpy 2.14, oopt-gnpy-libyang, pbr, scikit-learn, joblib, typer,
+#                    pyyaml, lightpath-clf, ons
+#     from nix with the recipe, from the venv with tools/env/install.sh
+#                    pybind11, networkx, openpyxl, tabulate, xlrd
+#
+# GNPy 2.14 declares numpy<2 and imports numpy.trapz, removed in numpy 2.0. Python 3.13 has
+# no numpy 1.x wheel, so install.sh or the recipe (not bootstrap.sh) install GNPy with
+# --no-deps and patch the installed copy (trapz → trapezoid, newshape → shape, numerically
+# identical) to run with nix's numpy 2.x. They also remove from the venv any
+# numpy/scipy/pandas/matplotlib left by earlier versions.
+#
+# That is why only what the venv really controls is pinned here.
+
+scikit-learn==1.9.0
+
+# The format of the models (lightpath_clf.package). Versions verified against nix's numpy
+# 2.2.5, inside the interpreter the simulator embeds. If scikit-learn is upgraded, check
+# that skl2onnx still exports the SVM: it reads SVC attributes that sklearn marked for
+# removal in 1.11.
+onnxruntime==1.30.0
+onnx==1.23.0
+skl2onnx==1.20.0

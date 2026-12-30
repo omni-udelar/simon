@@ -1,0 +1,14 @@
+[
+  {"name": "TEST-12.5G-QPSK-3.9Gbd", "rateGbps": 12.5, "modulation": "QPSK", "baudRate": 3.95e9,
+   "channelSpacingGHz": 12.5, "minRxOsnrTolerance": 3.0, "refRxPowerDbm": -18, "txOsnr": 37,
+   "preFecBerLimit": 2.0e-2, "minRxPowerDbm": -20, "maxRxPowerDbm": 1,
+   "chromaticDispersion": {"upToBoundary": [-1000, 4000, 48000], "penaltyDb": [0, 0, 0.5]},
+   "pmd": {"upToBoundary": [0, 10, 30], "penaltyDb": [0, 0, 0.5]},
+   "rxPower": {"upToBoundary": [-20, -18, 1], "penaltyDb": [1, 0, 0]}},
+  {"name": "TEST-50G-QPSK-15.8Gbd", "rateGbps": 50, "modulation": "QPSK", "baudRate": 15.79e9,
+   "channelSpacingGHz": 25, "minRxOsnrTolerance": 9.0, "refRxPowerDbm": -18, "txOsnr": 37,
+   "preFecBerLimit": 2.0e-2, "minRxPowerDbm": -20, "maxRxPowerDbm": 1,
+   "chromaticDispersion": {"upToBoundary": [-1000, 4000, 48000], "penaltyDb": [0, 0, 0.5]},
+   "pmd": {"upToBoundary": [0, 10, 30], "penaltyDb": [0, 0, 0.5]},
+   "rxPower": {"upToBoundary": [-20, -18, 1], "penaltyDb": [1, 0, 0]}}
+]

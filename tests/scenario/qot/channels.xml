@@ -1,0 +1,9 @@
+<!-- Four client pairs, each on its own line port and channel -->
+<config>
+    <timeConfig startTime="0">
+        <demand id="1" src="transponderA.0" dst="transponderB.0" rateGbps="100" />
+        <demand id="2" src="transponderA.1" dst="transponderB.1" rateGbps="100" />
+        <demand id="3" src="transponderA.2" dst="transponderB.2" rateGbps="100" />
+        <demand id="4" src="transponderA.3" dst="transponderB.3" rateGbps="100" />
+    </timeConfig>
+</config>

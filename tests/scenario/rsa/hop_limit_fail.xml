@@ -1,0 +1,10 @@
+<config>
+    <timeConfig startTime="0">
+        <!-- 4 links: within 16QAM's limit -->
+        <demand id="1" src="src[0]" dst="dst4" rateGbps="400"/>
+        <!-- 5 links: beyond 16QAM, the only 400G format -->
+        <demand id="2" src="src[1]" dst="dst5[0]" rateGbps="400"/>
+        <!-- 5 links at 200G: QPSK allows 10 -->
+        <demand id="3" src="src[2]" dst="dst5[1]" rateGbps="200"/>
+    </timeConfig>
+</config>

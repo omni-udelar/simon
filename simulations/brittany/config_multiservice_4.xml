@@ -1,0 +1,513 @@
+<controllerTimes>
+
+<!-- ================================================================
+     Multi-service lifecycle (130 demands, 20 phases, no teardowns):
+     Progressive ramp-up stressing all network links.
+     Produces a rich time-series of GSNR evolution in CSV/vectors.
+     Uses mixed rates (12.5, 50 Gbps) to exercise different modulation
+     formats and slot widths on the Brittany 5-node mesh.
+     ================================================================ -->
+
+<!-- t=0: Phase 1 — Provision 6 initial lightpaths -->
+<timeConfig startTime="0">
+
+    <!-- Demand 1: Lannion → Rennes (direct, 125 km), 50 Gbps
+         QPSK modulation, 2 slots.  Baseline single-span service. -->
+    <demand id="1" src="trxLannion.0" dst="trxRennes.0" rateGbps="50" />
+
+    <!-- Demand 2: Brest → Vannes (multi-hop via Lorient, 155 km), 12.5 Gbps
+         BPSK modulation, 1 slot.  Narrowest possible channel. -->
+    <demand id="2" src="trxBrest.0" dst="trxVannes.0" rateGbps="12.5" />
+
+    <!-- Demand 3: Lorient → Rennes (multi-hop), 12.5 Gbps -->
+    <demand id="3" src="trxLorient.1" dst="trxRennes.1" rateGbps="12.5" />
+
+    <!-- Demand 4: Vannes → Lannion (long multi-hop), 12.5 Gbps -->
+    <demand id="4" src="trxVannes.1" dst="trxLannion.1" rateGbps="12.5" />
+
+    <!-- Demand 5: Rennes → Brest (multi-hop), 12.5 Gbps -->
+    <demand id="5" src="trxRennes.2" dst="trxBrest.2" rateGbps="12.5" />
+
+    <!-- Demand 6: Lannion → Lorient (multi-hop), 12.5 Gbps -->
+    <demand id="6" src="trxLannion.2" dst="trxLorient.2" rateGbps="12.5" />
+
+</timeConfig>
+
+<!-- t=0.1: Phase 2 — Add 6 more (12 active) -->
+<timeConfig startTime="0.1">
+
+    <!-- Demand 7: Lorient → Brest (direct, 145 km), 12.5 Gbps -->
+    <demand id="7" src="trxLorient.3" dst="trxBrest.3" rateGbps="12.5" />
+
+    <!-- Demand 8: Vannes → Lorient (ultra-short, 10 km), 50 Gbps -->
+    <demand id="8" src="trxVannes.4" dst="trxLorient.4" rateGbps="50" />
+
+    <!-- Demand 9: Rennes → Lannion (reverse of D1, 125 km), 50 Gbps
+         Shares the Lannion↔Rennes EDFA span with D1. -->
+    <demand id="9" src="trxRennes.3" dst="trxLannion.3" rateGbps="50" />
+
+    <!-- Demand 10: Brest → Lannion (multi-hop), 12.5 Gbps -->
+    <demand id="10" src="trxBrest.4" dst="trxLannion.4" rateGbps="12.5" />
+
+    <!-- Demand 11: Rennes → Vannes (multi-hop), 12.5 Gbps -->
+    <demand id="11" src="trxRennes.5" dst="trxVannes.5" rateGbps="12.5" />
+
+    <!-- Demand 12: Lorient → Vannes (direct), 12.5 Gbps -->
+    <demand id="12" src="trxLorient.6" dst="trxVannes.6" rateGbps="12.5" />
+
+</timeConfig>
+
+<!-- t=0.2: Phase 3 — Add 6 more (18 active) -->
+<timeConfig startTime="0.2">
+
+    <!-- Demand 13: Lorient → Brest (second service on same route as D7), 12.5 Gbps -->
+    <demand id="13" src="trxLorient.5" dst="trxBrest.5" rateGbps="12.5" />
+
+    <!-- Demand 14: Vannes → Lorient (second on same route as D8), 12.5 Gbps -->
+    <demand id="14" src="trxVannes.7" dst="trxLorient.7" rateGbps="12.5" />
+
+    <!-- Demand 15: Lannion → Rennes (second on same route as D1), 50 Gbps
+         Three services now share the Lannion↔Rennes span. -->
+    <demand id="15" src="trxLannion.6" dst="trxRennes.6" rateGbps="50" />
+
+    <!-- Demand 16: Brest → Rennes (multi-hop), 12.5 Gbps -->
+    <demand id="16" src="trxBrest.7" dst="trxRennes.7" rateGbps="12.5" />
+
+    <!-- Demand 17: Vannes → Brest (multi-hop), 12.5 Gbps -->
+    <demand id="17" src="trxVannes.8" dst="trxBrest.8" rateGbps="12.5" />
+
+    <!-- Demand 18: Lannion → Vannes (multi-hop), 12.5 Gbps -->
+    <demand id="18" src="trxLannion.9" dst="trxVannes.9" rateGbps="12.5" />
+
+</timeConfig>
+
+<!-- t=0.3: Phase 4 — Add 6 more (24 active) -->
+<timeConfig startTime="0.3">
+
+    <!-- Demand 19: Lannion → Vannes (multi-hop, ~235 km), 50 Gbps
+         Long path — tests multi-span power-mode gain computation. -->
+    <demand id="19" src="trxLannion.10" dst="trxVannes.10" rateGbps="50" />
+
+    <!-- Demand 20: Brest → Rennes (multi-hop, ~200+ km), 12.5 Gbps
+         Another long path stressing Brest-side EDFAs. -->
+    <demand id="20" src="trxBrest.9" dst="trxRennes.9" rateGbps="12.5" />
+
+    <!-- Demand 21: Rennes → Lorient (multi-hop), 12.5 Gbps -->
+    <demand id="21" src="trxRennes.8" dst="trxLorient.8" rateGbps="12.5" />
+
+    <!-- Demand 22: Lorient → Lannion (multi-hop), 12.5 Gbps -->
+    <demand id="22" src="trxLorient.11" dst="trxLannion.11" rateGbps="12.5" />
+
+    <!-- Demand 23: Vannes → Rennes (multi-hop), 12.5 Gbps -->
+    <demand id="23" src="trxVannes.11" dst="trxRennes.11" rateGbps="12.5" />
+
+    <!-- Demand 24: Brest → Lorient (direct), 12.5 Gbps -->
+    <demand id="24" src="trxBrest.10" dst="trxLorient.10" rateGbps="12.5" />
+
+</timeConfig>
+
+<!-- t=0.4: Phase 5 — Add 6 more (30 active) -->
+<timeConfig startTime="0.4">
+
+    <!-- Demand 25: Rennes → Brest (long path, ~200 km via Lannion), 12.5 Gbps -->
+    <demand id="25" src="trxRennes.12" dst="trxBrest.12" rateGbps="12.5" />
+
+    <!-- Demand 26: Lorient → Vannes (second on D12), 12.5 Gbps -->
+    <demand id="26" src="trxLorient.12" dst="trxVannes.12" rateGbps="12.5" />
+
+    <!-- Demand 27: Brest → Lannion (second on D10), 12.5 Gbps -->
+    <demand id="27" src="trxBrest.13" dst="trxLannion.13" rateGbps="12.5" />
+
+    <!-- Demand 28: Vannes → Lannion (second on D4), 12.5 Gbps -->
+    <demand id="28" src="trxVannes.14" dst="trxLannion.14" rateGbps="12.5" />
+
+    <!-- Demand 29: Lannion → Brest (multi-hop), 12.5 Gbps -->
+    <demand id="29" src="trxLannion.15" dst="trxBrest.15" rateGbps="12.5" />
+
+    <!-- Demand 30: Rennes → Lorient (second on D21), 12.5 Gbps -->
+    <demand id="30" src="trxRennes.13" dst="trxLorient.13" rateGbps="12.5" />
+
+</timeConfig>
+
+<!-- t=0.5: Phase 6 — Add 6 more (36 active) -->
+<timeConfig startTime="0.5">
+
+    <!-- Demand 31: Rennes → Brest, 50 Gbps -->
+    <demand id="31" src="trxRennes.14" dst="trxBrest.14" rateGbps="50" />
+
+    <!-- Demand 32: Rennes → Vannes, 50 Gbps -->
+    <demand id="32" src="trxRennes.15" dst="trxVannes.15" rateGbps="50" />
+
+    <!-- Demand 33: Lorient → Rennes (second on D3), 12.5 Gbps -->
+    <demand id="33" src="trxLorient.16" dst="trxRennes.16" rateGbps="12.5" />
+
+    <!-- Demand 34: Vannes → Brest (second on D17), 12.5 Gbps -->
+    <demand id="34" src="trxVannes.16" dst="trxBrest.16" rateGbps="12.5" />
+
+    <!-- Demand 35: Brest → Vannes (second on D2), 12.5 Gbps -->
+    <demand id="35" src="trxBrest.17" dst="trxVannes.17" rateGbps="12.5" />
+
+    <!-- Demand 36: Lannion → Lorient (second on D6), 12.5 Gbps -->
+    <demand id="36" src="trxLannion.17" dst="trxLorient.17" rateGbps="12.5" />
+
+</timeConfig>
+
+<!-- t=0.6: Phase 7 — Add 6 more (42 active)
+     Rennes becomes a hub with many outbound demands. -->
+<timeConfig startTime="0.6">
+
+    <!-- Demand 37: Rennes → Brest, 12.5 Gbps -->
+    <demand id="37" src="trxRennes.18" dst="trxBrest.18" rateGbps="12.5" />
+
+    <!-- Demand 38: Rennes → Vannes, 12.5 Gbps -->
+    <demand id="38" src="trxRennes.19" dst="trxVannes.19" rateGbps="12.5" />
+
+    <!-- Demand 39: Rennes → Lorient, 50 Gbps -->
+    <demand id="39" src="trxRennes.20" dst="trxLorient.20" rateGbps="50" />
+
+    <!-- Demand 40: Brest → Lorient (second on D24), 12.5 Gbps -->
+    <demand id="40" src="trxBrest.19" dst="trxLorient.19" rateGbps="12.5" />
+
+    <!-- Demand 41: Lorient → Brest (third on D7/D13), 12.5 Gbps -->
+    <demand id="41" src="trxLorient.21" dst="trxBrest.21" rateGbps="12.5" />
+
+    <!-- Demand 42: Vannes → Lorient (third on D8/D14), 12.5 Gbps -->
+    <demand id="42" src="trxVannes.18" dst="trxLorient.18" rateGbps="12.5" />
+
+</timeConfig>
+
+<!-- t=0.7: Phase 8 — Add 6 more (48 active)
+     Diversifying traffic origins across the network. -->
+<timeConfig startTime="0.7">
+
+    <!-- Demand 43: Brest → Vannes, 50 Gbps -->
+    <demand id="43" src="trxBrest.20" dst="trxVannes.20" rateGbps="50" />
+
+    <!-- Demand 44: Vannes → Lannion (long multi-hop), 12.5 Gbps -->
+    <demand id="44" src="trxVannes.21" dst="trxLannion.21" rateGbps="12.5" />
+
+    <!-- Demand 45: Lorient → Brest, 100 Gbps -->
+    <demand id="45" src="trxLorient.22" dst="trxBrest.22" rateGbps="100" />
+
+    <!-- Demand 46: Lannion → Rennes (third on D1/D15), 100 Gbps -->
+    <demand id="46" src="trxLannion.22" dst="trxRennes.22" rateGbps="100" />
+
+    <!-- Demand 47: Rennes → Lannion (second on D9), 100 Gbps -->
+    <demand id="47" src="trxRennes.23" dst="trxLannion.23" rateGbps="100" />
+
+    <!-- Demand 48: Brest → Rennes (third on D16/D20), 100 Gbps -->
+    <demand id="48" src="trxBrest.24" dst="trxRennes.24" rateGbps="100" />
+
+</timeConfig>
+
+<!-- t=0.8: Phase 9 — Add 6 more (54 active)
+     Network approaching high utilization. -->
+<timeConfig startTime="0.8">
+
+    <!-- Demand 49: Brest → Rennes (multi-hop), 50 Gbps -->
+    <demand id="49" src="trxBrest.25" dst="trxRennes.25" rateGbps="50" />
+
+    <!-- Demand 50: Vannes → Rennes, 50 Gbps -->
+    <demand id="50" src="trxVannes.26" dst="trxRennes.26" rateGbps="50" />
+
+    <!-- Demand 51: Lorient → Rennes (multi-hop), 200 Gbps -->
+    <demand id="51" src="trxLorient.27" dst="trxRennes.27" rateGbps="200" />
+
+    <!-- Demand 52: Lannion → Vannes (third on D18/D19), 200 Gbps -->
+    <demand id="52" src="trxLannion.24" dst="trxVannes.24" rateGbps="200" />
+
+    <!-- Demand 53: Vannes → Brest (third on D17/D34), 200 Gbps -->
+    <demand id="53" src="trxVannes.23" dst="trxBrest.23" rateGbps="200" />
+
+    <!-- Demand 54: Lorient → Lannion (second on D22), 200 Gbps -->
+    <demand id="54" src="trxLorient.25" dst="trxLannion.25" rateGbps="200" />
+
+</timeConfig>
+
+<!-- t=0.9: Phase 10 — Add 6 more (60 active)
+     Lannion becomes a second hub. -->
+<timeConfig startTime="0.9">
+
+    <!-- Demand 55: Lannion → Rennes, 200 Gbps -->
+    <demand id="55" src="trxLannion.28" dst="trxRennes.28" rateGbps="200" />
+
+    <!-- Demand 56: Lannion → Vannes (multi-hop), 50 Gbps -->
+    <demand id="56" src="trxLannion.27" dst="trxVannes.27" rateGbps="50" />
+
+    <!-- Demand 57: Lannion → Brest (multi-hop), 50 Gbps -->
+    <demand id="57" src="trxLannion.26" dst="trxBrest.26" rateGbps="50" />
+
+    <!-- Demand 58: Rennes → Lorient (third on D21/D30), 200 Gbps -->
+    <demand id="58" src="trxRennes.29" dst="trxLorient.29" rateGbps="200" />
+
+    <!-- Demand 59: Brest → Lannion (third on D10/D27), 200 Gbps -->
+    <demand id="59" src="trxBrest.29" dst="trxLannion.29" rateGbps="200" />
+
+    <!-- Demand 60: Vannes → Lorient (fourth on D8/D14/D42), 200 Gbps -->
+    <demand id="60" src="trxVannes.28" dst="trxLorient.28" rateGbps="200" />
+
+</timeConfig>
+
+<!-- t=1.0: Phase 11 — Add 6 more (66 active)
+     Maximum network load approaching. -->
+<timeConfig startTime="1.0">
+
+    <!-- Demand 61: Brest → Lorient, 12.5 Gbps -->
+    <demand id="61" src="trxBrest.30" dst="trxLorient.30" rateGbps="12.5" />
+
+    <!-- Demand 62: Brest → Vannes, 12.5 Gbps -->
+    <demand id="62" src="trxBrest.31" dst="trxVannes.31" rateGbps="12.5" />
+
+    <!-- Demand 63: Brest → Rennes, 12.5 Gbps -->
+    <demand id="63" src="trxBrest.32" dst="trxRennes.32" rateGbps="12.5" />
+
+    <!-- Demand 64: Lorient → Vannes (third on D12/D26), 12.5 Gbps -->
+    <demand id="64" src="trxLorient.32" dst="trxVannes.32" rateGbps="12.5" />
+
+    <!-- Demand 65: Rennes → Vannes (third on D11/D32/D38), 12.5 Gbps -->
+    <demand id="65" src="trxRennes.30" dst="trxVannes.30" rateGbps="12.5" />
+
+    <!-- Demand 66: Lannion → Lorient (third on D6/D36), 12.5 Gbps -->
+    <demand id="66" src="trxLannion.31" dst="trxLorient.31" rateGbps="12.5" />
+
+</timeConfig>
+
+<!-- t=1.05: Phase 12 — Add 8 more low-rate demands (74 active) -->
+<timeConfig startTime="1.05">
+
+    <!-- Demand 67: Lannion → Brest (second on D29), 12.5 Gbps -->
+    <demand id="67" src="trxLannion.33" dst="trxBrest.33" rateGbps="12.5" />
+
+    <!-- Demand 68: Lorient → Rennes (third on D3/D33), 12.5 Gbps -->
+    <demand id="68" src="trxLorient.33" dst="trxRennes.33" rateGbps="12.5" />
+
+    <!-- Demand 69: Vannes → Lannion (third on D4/D28/D44), 12.5 Gbps -->
+    <demand id="69" src="trxVannes.34" dst="trxLannion.34" rateGbps="12.5" />
+
+    <!-- Demand 70: Rennes → Brest (fourth on D5/D25/D31/D37), 12.5 Gbps -->
+    <demand id="70" src="trxRennes.34" dst="trxBrest.34" rateGbps="12.5" />
+
+    <!-- Demand 71: Brest → Vannes (third on D2/D35/D62), 12.5 Gbps -->
+    <demand id="71" src="trxBrest.35" dst="trxVannes.35" rateGbps="12.5" />
+
+    <!-- Demand 72: Lorient → Brest (fourth on D7/D13/D41/D45), 12.5 Gbps -->
+    <demand id="72" src="trxLorient.36" dst="trxBrest.36" rateGbps="12.5" />
+
+    <!-- Demand 73: Vannes → Rennes (second on D23/D50), 12.5 Gbps -->
+    <demand id="73" src="trxVannes.36" dst="trxRennes.36" rateGbps="12.5" />
+
+    <!-- Demand 74: Rennes → Lannion (third on D9/D47), 12.5 Gbps -->
+    <demand id="74" src="trxRennes.35" dst="trxLannion.35" rateGbps="12.5" />
+
+</timeConfig>
+
+<!-- t=1.10: Phase 13 — Add 8 more low-rate demands (82 active) -->
+<timeConfig startTime="1.10">
+
+    <!-- Demand 75: Lannion → Vannes (fourth on D18/D19/D52), 12.5 Gbps -->
+    <demand id="75" src="trxLannion.37" dst="trxVannes.37" rateGbps="12.5" />
+
+    <!-- Demand 76: Brest → Lorient (third on D24/D40/D61), 12.5 Gbps -->
+    <demand id="76" src="trxBrest.37" dst="trxLorient.37" rateGbps="12.5" />
+
+    <!-- Demand 77: Rennes → Lorient (fourth on D21/D30/D39/D58), 12.5 Gbps -->
+    <demand id="77" src="trxRennes.38" dst="trxLorient.38" rateGbps="12.5" />
+
+    <!-- Demand 78: Lorient → Vannes (fourth on D12/D26/D64), 12.5 Gbps -->
+    <demand id="78" src="trxLorient.39" dst="trxVannes.39" rateGbps="12.5" />
+
+    <!-- Demand 79: Vannes → Brest (fourth on D17/D34/D53), 12.5 Gbps -->
+    <demand id="79" src="trxVannes.38" dst="trxBrest.38" rateGbps="12.5" />
+
+    <!-- Demand 80: Brest → Lannion (fourth on D10/D27/D59), 12.5 Gbps -->
+    <demand id="80" src="trxBrest.39" dst="trxLannion.39" rateGbps="12.5" />
+
+    <!-- Demand 81: Lannion → Rennes (fourth on D1/D15/D46/D55), 12.5 Gbps -->
+    <demand id="81" src="trxLannion.40" dst="trxRennes.40" rateGbps="12.5" />
+
+    <!-- Demand 82: Brest → Rennes (fifth on D16/D20/D48/D49/D63), 12.5 Gbps -->
+    <demand id="82" src="trxBrest.41" dst="trxRennes.41" rateGbps="12.5" />
+
+</timeConfig>
+
+<!-- t=1.15: Phase 14 — Add 8 more low-rate demands (90 active) -->
+<timeConfig startTime="1.15">
+
+    <!-- Demand 83: Vannes → Lorient (fifth on D8/D14/D42/D60), 12.5 Gbps -->
+    <demand id="83" src="trxVannes.40" dst="trxLorient.40" rateGbps="12.5" />
+
+    <!-- Demand 84: Lorient → Lannion (third on D22/D54), 12.5 Gbps -->
+    <demand id="84" src="trxLorient.41" dst="trxLannion.41" rateGbps="12.5" />
+
+    <!-- Demand 85: Rennes → Vannes (fourth on D11/D32/D38/D65), 12.5 Gbps -->
+    <demand id="85" src="trxRennes.42" dst="trxVannes.42" rateGbps="12.5" />
+
+    <!-- Demand 86: Lannion → Brest (third on D29/D57/D67), 12.5 Gbps -->
+    <demand id="86" src="trxLannion.42" dst="trxBrest.42" rateGbps="12.5" />
+
+    <!-- Demand 87: Vannes → Rennes (third on D23/D50/D73), 12.5 Gbps -->
+    <demand id="87" src="trxVannes.43" dst="trxRennes.43" rateGbps="12.5" />
+
+    <!-- Demand 88: Lorient → Rennes (fourth on D3/D33/D51/D68), 12.5 Gbps -->
+    <demand id="88" src="trxLorient.44" dst="trxRennes.44" rateGbps="12.5" />
+
+    <!-- Demand 89: Brest → Vannes (fourth on D2/D35/D62/D71), 12.5 Gbps -->
+    <demand id="89" src="trxBrest.44" dst="trxVannes.44" rateGbps="12.5" />
+
+    <!-- Demand 90: Rennes → Lannion (fourth on D9/D47/D74), 12.5 Gbps -->
+    <demand id="90" src="trxRennes.45" dst="trxLannion.45" rateGbps="12.5" />
+
+</timeConfig>
+
+<!-- t=1.20: Phase 15 — Add 8 more low-rate demands (98 active) -->
+<timeConfig startTime="1.20">
+
+    <!-- Demand 91: Lorient → Brest (fifth on D7/D13/D41/D45/D72), 12.5 Gbps -->
+    <demand id="91" src="trxLorient.43" dst="trxBrest.43" rateGbps="12.5" />
+
+    <!-- Demand 92: Lannion → Lorient (fourth on D6/D36/D66), 12.5 Gbps -->
+    <demand id="92" src="trxLannion.46" dst="trxLorient.46" rateGbps="12.5" />
+
+    <!-- Demand 93: Vannes → Lannion (fourth on D4/D28/D44/D69), 12.5 Gbps -->
+    <demand id="93" src="trxVannes.47" dst="trxLannion.47" rateGbps="12.5" />
+
+    <!-- Demand 94: Brest → Lorient (fourth on D24/D40/D61/D76), 12.5 Gbps -->
+    <demand id="94" src="trxBrest.45" dst="trxLorient.45" rateGbps="12.5" />
+
+    <!-- Demand 95: Rennes → Brest (fifth on D5/D25/D31/D37/D70), 12.5 Gbps -->
+    <demand id="95" src="trxRennes.46" dst="trxBrest.46" rateGbps="12.5" />
+
+    <!-- Demand 96: Lannion → Vannes (fifth on D18/D19/D52/D56/D75), 12.5 Gbps -->
+    <demand id="96" src="trxLannion.48" dst="trxVannes.48" rateGbps="12.5" />
+
+    <!-- Demand 97: Lorient → Vannes (fifth on D12/D26/D64/D78), 12.5 Gbps -->
+    <demand id="97" src="trxLorient.49" dst="trxVannes.49" rateGbps="12.5" />
+
+    <!-- Demand 98: Vannes → Brest (fifth on D17/D34/D53/D79), 12.5 Gbps -->
+    <demand id="98" src="trxVannes.50" dst="trxBrest.50" rateGbps="12.5" />
+
+</timeConfig>
+
+<!-- t=1.25: Phase 16 — Add 8 more low-rate demands (106 active) -->
+<timeConfig startTime="1.25">
+
+    <!-- Demand 99: Brest → Lannion (fifth on D10/D27/D59/D80), 12.5 Gbps -->
+    <demand id="99" src="trxBrest.49" dst="trxLannion.49" rateGbps="12.5" />
+
+    <!-- Demand 100: Rennes → Lorient (fifth on D21/D30/D39/D58/D77), 12.5 Gbps -->
+    <demand id="100" src="trxRennes.47" dst="trxLorient.47" rateGbps="12.5" />
+
+    <!-- Demand 101: Lannion → Rennes (fifth on D1/D15/D46/D55/D81), 12.5 Gbps -->
+    <demand id="101" src="trxLannion.50" dst="trxRennes.50" rateGbps="12.5" />
+
+    <!-- Demand 102: Brest → Rennes (sixth on D16/D20/D48/D49/D63/D82), 12.5 Gbps -->
+    <demand id="102" src="trxBrest.48" dst="trxRennes.48" rateGbps="12.5" />
+
+    <!-- Demand 103: Vannes → Lorient (sixth on D8/D14/D42/D60/D83), 12.5 Gbps -->
+    <demand id="103" src="trxVannes.51" dst="trxLorient.51" rateGbps="12.5" />
+
+    <!-- Demand 104: Lorient → Lannion (fourth on D22/D54/D84), 12.5 Gbps -->
+    <demand id="104" src="trxLorient.52" dst="trxLannion.52" rateGbps="12.5" />
+
+    <!-- Demand 105: Rennes → Vannes (fifth on D11/D32/D38/D65/D85), 12.5 Gbps -->
+    <demand id="105" src="trxRennes.52" dst="trxVannes.52" rateGbps="12.5" />
+
+    <!-- Demand 106: Lannion → Brest (fourth on D29/D57/D67/D86), 12.5 Gbps -->
+    <demand id="106" src="trxLannion.51" dst="trxBrest.51" rateGbps="12.5" />
+
+</timeConfig>
+
+<!-- t=1.30: Phase 17 — Add 8 more low-rate demands (114 active) -->
+<timeConfig startTime="1.30">
+
+    <!-- Demand 107: Vannes → Rennes (fourth on D23/D50/D73/D87), 12.5 Gbps -->
+    <demand id="107" src="trxVannes.53" dst="trxRennes.53" rateGbps="12.5" />
+
+    <!-- Demand 108: Lorient → Rennes (fifth on D3/D33/D51/D68/D88), 12.5 Gbps -->
+    <demand id="108" src="trxLorient.54" dst="trxRennes.54" rateGbps="12.5" />
+
+    <!-- Demand 109: Brest → Vannes (fifth on D2/D35/D62/D71/D89), 12.5 Gbps -->
+    <demand id="109" src="trxBrest.54" dst="trxVannes.54" rateGbps="12.5" />
+
+    <!-- Demand 110: Rennes → Lannion (fifth on D9/D47/D74/D90), 12.5 Gbps -->
+    <demand id="110" src="trxRennes.55" dst="trxLannion.55" rateGbps="12.5" />
+
+    <!-- Demand 111: Lorient → Brest (sixth on D7/D13/D41/D45/D72/D91), 12.5 Gbps -->
+    <demand id="111" src="trxLorient.53" dst="trxBrest.53" rateGbps="12.5" />
+
+    <!-- Demand 112: Lannion → Lorient (fifth on D6/D36/D66/D92), 12.5 Gbps -->
+    <demand id="112" src="trxLannion.56" dst="trxLorient.56" rateGbps="12.5" />
+
+    <!-- Demand 113: Vannes → Lannion (fifth on D4/D28/D44/D69/D93), 12.5 Gbps -->
+    <demand id="113" src="trxVannes.57" dst="trxLannion.57" rateGbps="12.5" />
+
+    <!-- Demand 114: Brest → Lorient (fifth on D24/D40/D61/D76/D94), 12.5 Gbps -->
+    <demand id="114" src="trxBrest.55" dst="trxLorient.55" rateGbps="12.5" />
+
+</timeConfig>
+
+<!-- t=1.35: Phase 18 — Add 8 more low-rate demands (122 active) -->
+<timeConfig startTime="1.35">
+
+    <!-- Demand 115: Rennes → Brest (sixth on D5/D25/D31/D37/D70/D95), 12.5 Gbps -->
+    <demand id="115" src="trxRennes.56" dst="trxBrest.56" rateGbps="12.5" />
+
+    <!-- Demand 116: Lannion → Vannes (sixth on D18/D19/D52/D56/D75/D96), 12.5 Gbps -->
+    <demand id="116" src="trxLannion.58" dst="trxVannes.58" rateGbps="12.5" />
+
+    <!-- Demand 117: Lorient → Vannes (sixth on D12/D26/D64/D78/D97), 12.5 Gbps -->
+    <demand id="117" src="trxLorient.59" dst="trxVannes.59" rateGbps="12.5" />
+
+    <!-- Demand 118: Vannes → Brest (sixth on D17/D34/D53/D79/D98), 12.5 Gbps -->
+    <demand id="118" src="trxVannes.60" dst="trxBrest.60" rateGbps="12.5" />
+
+    <!-- Demand 119: Brest → Lannion (sixth on D10/D27/D59/D80/D99), 12.5 Gbps -->
+    <demand id="119" src="trxBrest.59" dst="trxLannion.59" rateGbps="12.5" />
+
+    <!-- Demand 120: Rennes → Lorient (sixth on D21/D30/D39/D58/D77/D100), 12.5 Gbps -->
+    <demand id="120" src="trxRennes.57" dst="trxLorient.57" rateGbps="12.5" />
+
+    <!-- Demand 121: Lannion → Rennes (sixth on D1/D15/D46/D55/D81/D101), 12.5 Gbps -->
+    <demand id="121" src="trxLannion.60" dst="trxRennes.60" rateGbps="12.5" />
+
+    <!-- Demand 122: Brest → Rennes (seventh on D16/D20/D48/D49/D63/D82/D102), 12.5 Gbps -->
+    <demand id="122" src="trxBrest.58" dst="trxRennes.58" rateGbps="12.5" />
+
+</timeConfig>
+
+<!-- t=1.40: Phase 19 — Add 4 more low-rate demands (126 active) -->
+<timeConfig startTime="1.40">
+
+    <!-- Demand 123: Vannes → Lorient (seventh on D8/D14/D42/D60/D83/D103), 12.5 Gbps -->
+    <demand id="123" src="trxVannes.61" dst="trxLorient.61" rateGbps="12.5" />
+
+    <!-- Demand 124: Lorient → Lannion (fifth on D22/D54/D84/D104), 12.5 Gbps -->
+    <demand id="124" src="trxLorient.62" dst="trxLannion.62" rateGbps="12.5" />
+
+    <!-- Demand 125: Rennes → Vannes (sixth on D11/D32/D38/D65/D85/D105), 12.5 Gbps -->
+    <demand id="125" src="trxRennes.62" dst="trxVannes.62" rateGbps="12.5" />
+
+    <!-- Demand 126: Lannion → Brest (fifth on D29/D57/D67/D86/D106), 12.5 Gbps -->
+    <demand id="126" src="trxLannion.61" dst="trxBrest.61" rateGbps="12.5" />
+
+</timeConfig>
+
+<!-- t=1.45: Phase 20 — Add 4 final low-rate demands (130 active)
+     Maximum stress: every possible node pair has multiple parallel services -->
+<timeConfig startTime="1.45">
+
+    <!-- Demand 127: Vannes → Rennes (fifth on D23/D50/D73/D87/D107), 12.5 Gbps -->
+    <demand id="127" src="trxVannes.63" dst="trxRennes.63" rateGbps="12.5" />
+
+    <!-- Demand 128: Lorient → Rennes (sixth on D3/D33/D51/D68/D88/D108), 12.5 Gbps -->
+    <demand id="128" src="trxLorient.64" dst="trxRennes.64" rateGbps="12.5" />
+
+    <!-- Demand 129: Brest → Vannes (sixth on D2/D35/D62/D71/D89/D109), 12.5 Gbps -->
+    <demand id="129" src="trxBrest.64" dst="trxVannes.64" rateGbps="12.5" />
+
+    <!-- Demand 130: Rennes → Lannion (sixth on D9/D47/D74/D90/D110), 12.5 Gbps -->
+    <demand id="130" src="trxRennes.65" dst="trxLannion.65" rateGbps="12.5" />
+
+</timeConfig>
+
+</controllerTimes>

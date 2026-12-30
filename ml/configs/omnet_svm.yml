@@ -1,0 +1,14 @@
+defaults: omnet.yml
+
+model:
+  name: svm
+  params:
+    C: 1.0
+    kernel: rbf
+    gamma: scale
+    class_weight: balanced
+
+  # with CalibratedClassifierCV, the SVC is under model__estimator__<param>
+  param_grid:
+    model__estimator__C: [0.1, 1.0, 10.0, 100.0]
+    model__estimator__gamma: [scale, auto, 0.001, 0.01]

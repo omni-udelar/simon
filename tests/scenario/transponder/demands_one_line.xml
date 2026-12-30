@@ -1,0 +1,6 @@
+<config>
+    <!-- One 100G lightpath, on line port 0: both clients share its OTU4 -->
+    <timeConfig startTime="0">
+        <demand id="1" src="transponder[0].0" dst="transponder[1].0" rateGbps="100"/>
+    </timeConfig>
+</config>

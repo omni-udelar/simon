@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ons"
+version = "0.1.0"
+description = "Command-line interface for the optical simulator and the ML block"
+requires-python = ">=3.11"
+
+# The dependency goes one way only: ons knows lightpath-clf, never the reverse. That is
+# what keeps the ML block extractable: if someone tried the reverse dependency, the
+# installation would break and the problem would show up at once, not months later.
+dependencies = [
+    "lightpath-clf",
+    "demand-generator",
+    "pyyaml>=6.0",
+    "typer>=0.12",
+]
+
+[project.scripts]
+ons = "ons.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,30 @@
+<controllerTimes>
+
+<!-- t=0: Phase 1, provision 2 initial lightpaths -->
+<timeConfig startTime="0">
+
+    <!-- Demand 1: Lannion to Rennes (direct, 125km), 100 Gbps -->
+    <demand id="1" src="trxLannion.0" dst="trxRennes.0" rateGbps="100" />
+
+    <!-- Demand 2: Brest to Vannes (multi hop via Lorient, 155km), 200 Gbps -->
+    <demand id="2" src="trxBrest.0" dst="trxVannes.0" rateGbps="200" />
+
+</timeConfig>
+
+<!-- t=0.1: Phase 2, provision 3 additional lightpaths -->
+<timeConfig startTime="0.1">
+
+    <!-- Demand 3: Lorient to Brest (direct, 145km), 100 Gbps -->
+    <demand id="3" src="trxLorient.1" dst="trxBrest.1" rateGbps="100" />
+
+    <!-- Demand 4: Vannes to Lorient (ultra short, 10km), 100 Gbps -->
+    <demand id="4" src="trxVannes.2" dst="trxLorient.2" rateGbps="100" />
+
+    <!-- Demand 5: Rennes to Lannion (reverse of demand 1, 125km), 100 Gbps.
+         Same rate and path length as demand 1 but different channel assignment.
+         Comparing demands 1 and 5 shows that channel frequency affects impairments. -->
+    <demand id="5" src="trxRennes.1" dst="trxLannion.1" rateGbps="100" />
+
+</timeConfig>
+
+</controllerTimes>

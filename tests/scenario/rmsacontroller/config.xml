@@ -1,0 +1,7 @@
+<config>
+    <timeConfig startTime="0">
+        <demand id="1" src="transponderG[0]" dst="transponderS[0]" rateGbps="200" />
+        <demand id="2" src="transponderG[1]" dst="transponderS[1]" rateGbps="200" />
+        <demand id="3" src="transponderG[2]" dst="transponderS[2]" rateGbps="200" />
+    </timeConfig>
+</config>

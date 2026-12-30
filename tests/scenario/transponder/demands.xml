@@ -1,0 +1,10 @@
+<config>
+    <!-- One 100G lightpath per line port: client 0 rides line 0, client 1 line 1 -->
+    <timeConfig startTime="0">
+        <demand id="1" src="transponder[0].0" dst="transponder[1].0" rateGbps="100"/>
+        <demand id="2" src="transponder[0].1" dst="transponder[1].1" rateGbps="100"/>
+    </timeConfig>
+    <timeConfig startTime="6">
+        <offDemand id="1"/>
+    </timeConfig>
+</config>

@@ -1,0 +1,8 @@
+<!-- One demand per rate; 12.5G and 50G come from mode_catalog.json -->
+<config>
+    <timeConfig startTime="0">
+        <demand id="1" src="transponderA.0" dst="transponderB.0" rateGbps="12.5" />
+        <demand id="2" src="transponderA.1" dst="transponderB.1" rateGbps="50" />
+        <demand id="3" src="transponderA.2" dst="transponderB.2" rateGbps="100" />
+    </timeConfig>
+</config>

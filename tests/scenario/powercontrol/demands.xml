@@ -1,0 +1,114 @@
+<controllerTimes>
+
+<!-- ================================================================
+     AGC Convergence Stress Test — 80 demands in 4 phases
+     ================================================================
+     AmplifiedLine: 3 spans of 80 km, 3 cascaded EDFAs per direction
+     EDFA type: std_medium_gain (p_max=23 dBm)
+     Launch power: 5 dBm per channel (the ROADMs' targetPchOut)
+
+     Phase 1 (20 ch): total output ~18 dBm — normal operation
+     Phase 2 (40 ch): total output ~21 dBm — approaching p_max
+     Phase 3 (60 ch): total output ~22.8 dBm — near saturation
+     Phase 4 (80 ch): total output ~24 dBm — exceeds p_max → saturation
+       → EDFA gain clamped → cascading AGC adjustments across EDFAs
+       → Expected: 3+ AGC iterations to converge
+     ================================================================ -->
+
+<!-- t=0: Phase 1 — 20 demands (expect no saturation) -->
+<timeConfig startTime="0">
+    <demand id="1"  src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="2"  src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="3"  src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="4"  src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="5"  src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="6"  src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="7"  src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="8"  src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="9"  src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="10" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="11" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="12" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="13" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="14" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="15" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="16" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="17" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="18" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="19" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="20" src="transponderA" dst="transponderB" rateGbps="100" />
+</timeConfig>
+
+<!-- t=0.3: Phase 2 — 20 more demands (40 total, ~21 dBm) -->
+<timeConfig startTime="0.3">
+    <demand id="21" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="22" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="23" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="24" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="25" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="26" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="27" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="28" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="29" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="30" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="31" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="32" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="33" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="34" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="35" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="36" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="37" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="38" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="39" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="40" src="transponderA" dst="transponderB" rateGbps="100" />
+</timeConfig>
+
+<!-- t=0.6: Phase 3 — 20 more demands (60 total, ~22.8 dBm, near saturation) -->
+<timeConfig startTime="0.6">
+    <demand id="41" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="42" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="43" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="44" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="45" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="46" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="47" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="48" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="49" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="50" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="51" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="52" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="53" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="54" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="55" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="56" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="57" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="58" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="59" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="60" src="transponderA" dst="transponderB" rateGbps="100" />
+</timeConfig>
+
+<!-- t=0.9: Phase 4 — 20 more demands (80 total, ~24 dBm > p_max=23 → SATURATION) -->
+<timeConfig startTime="0.9">
+    <demand id="61" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="62" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="63" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="64" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="65" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="66" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="67" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="68" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="69" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="70" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="71" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="72" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="73" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="74" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="75" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="76" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="77" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="78" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="79" src="transponderA" dst="transponderB" rateGbps="100" />
+    <demand id="80" src="transponderA" dst="transponderB" rateGbps="100" />
+</timeConfig>
+
+</controllerTimes>

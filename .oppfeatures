@@ -1,0 +1,19 @@
+<features cppSourceRoots = "src" definesFile = "src/oos_features.h">
+<feature
+  id="GNPy_integration"
+  name="GNPy Integration"
+  description = "Integration of GNPy for channel impairments"
+  initiallyEnabled = "true"
+  labels = "Channel Model"
+  nedPackages = "optical_network.gnpy
+                 optical_network.simulations.test.TestGnpyQoT
+                 optical_network.simulations.test.TestGnpyMesh
+                 optical_network.simulations.test.TestGnpyQoTFull
+                 optical_network.simulations.test.TestGnpyTransmissionExample
+                 optical_network.topologies
+                "
+  extraSourceFolders = ""
+  compileFlags = "-DGNPY_INTEGRATION"
+  linkerFlags = ""
+  />
+</features>

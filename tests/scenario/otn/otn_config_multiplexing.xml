@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Two ODU0 multiplexed in the OTU4 of the 100G mode, in the lowest free tributary slots -->
+<otnConfig>
+  <OTU id="0">
+    <rate>OTU4</rate>
+    <tx-sapi>OTU-A</tx-sapi>
+    <tx-dapi>OTU-A</tx-dapi>
+    <expected-sapi>OTU-A</expected-sapi>
+    <expected-dapi>OTU-A</expected-dapi>
+  </OTU>
+  <ODU id="0">
+    <rate>ODU0</rate>
+    <tx-sapi>SVC-0</tx-sapi>
+    <tx-dapi>SVC-0</tx-dapi>
+    <expected-sapi>SVC-0</expected-sapi>
+    <expected-dapi>SVC-0</expected-dapi>
+    <parent-otu>0</parent-otu>
+    <client-port>0</client-port>
+  </ODU>
+  <ODU id="1">
+    <rate>ODU0</rate>
+    <tx-sapi>SVC-1</tx-sapi>
+    <tx-dapi>SVC-1</tx-dapi>
+    <expected-sapi>SVC-1</expected-sapi>
+    <expected-dapi>SVC-1</expected-dapi>
+    <parent-otu>0</parent-otu>
+    <client-port>1</client-port>
+  </ODU>
+</otnConfig>

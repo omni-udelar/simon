@@ -1,0 +1,17 @@
+<!--
+  A configuration the device refuses: the controller deploys it, the transponder answers with an
+  rpc-error, and the controller rolls the service back.
+-->
+<config>
+    <timeConfig startTime="0">
+        <!-- 1: its ODU2e carries a 10GE client with CBR mapping, but client port 0 runs at
+             100 Mb/s: only the transponders can tell, and they refuse the ODU -->
+        <demand id="1" src="trxA.0" dst="trxB.0" path="roadmA.0 roadmB" n="-236" m="4" mode="OR-W-100G-oFEC-31.6Gbd">
+            <ODU id="0"><rate>ODU2e</rate><client-port>0</client-port></ODU>
+        </demand>
+    </timeConfig>
+    <timeConfig startTime="0.5">
+        <!-- 2: the same line ports and spectrum, which the rollback left free -->
+        <demand id="2" src="trxA.0" dst="trxB.0" path="roadmA.0 roadmB" n="-236" m="4" mode="OR-W-100G-oFEC-31.6Gbd" />
+    </timeConfig>
+</config>

@@ -1,0 +1,10 @@
+<config>
+    <timeConfig startTime="0">
+        <demand id="1" src="transponder_i[0]" dst="transponder_d[1]" rateGbps="200"/>
+        <demand id="2" src="transponder_i[1]" dst="transponder_d[0]" rateGbps="400"/>
+    </timeConfig>
+    <timeConfig startTime="1">
+        <!-- transponder_i[0] is not sliceable and already carries demand 1 -->
+        <demand id="3" src="transponder_i[0]" dst="transponder_d[0]" rateGbps="200"/>
+    </timeConfig>
+</config>

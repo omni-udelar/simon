@@ -1,0 +1,14 @@
+defaults: omnet.yml
+
+model:
+  name: logreg
+  params:
+    C: 1.0
+    max_iter: 1000
+    class_weight: balanced   # compensates for class imbalance
+    solver: lbfgs
+
+  # grid for the hyperparameter search (only if training.search: true)
+  param_grid:
+    model__C: [0.01, 0.1, 1.0, 10.0, 100.0]
+    model__solver: [lbfgs, liblinear]

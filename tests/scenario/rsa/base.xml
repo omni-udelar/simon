@@ -1,0 +1,10 @@
+<config>
+    <!-- Two 200G demands on disjoint paths; demand 1 is torn down at t=6s -->
+    <timeConfig startTime="0">
+        <demand id="1" src="transponder_i[0]" dst="transponder_d[0]" rateGbps="200"/>
+        <demand id="2" src="transponder_i[1]" dst="transponder_d[1]" rateGbps="200"/>
+    </timeConfig>
+    <timeConfig startTime="6">
+        <offDemand id="1"/>
+    </timeConfig>
+</config>

@@ -1,0 +1,100 @@
+<controllerTimes>
+
+<!-- ================================================================
+     Multi-service lifecycle: ramp-up → peak → partial teardown →
+     re-provision → selective teardown + add.
+     Produces a rich time-series of GSNR evolution in CSV/vectors.
+     ================================================================ -->
+
+<!-- t=0: Phase 1 — Provision 2 initial lightpaths (ramp-up) -->
+<timeConfig startTime="0">
+
+    <!-- Demand 1: Lannion → Rennes (direct, 125km), 200 Gbps -->
+    <demand id="1" src="trxLannion.0" dst="trxRennes.0" rateGbps="200" />
+
+    <!-- Demand 2: Brest → Vannes (multi-hop via Lorient, 155km), 300 Gbps -->
+    <demand id="2" src="trxBrest.0" dst="trxVannes.0" rateGbps="300" />
+
+</timeConfig>
+
+<!-- t=0.1: Phase 2 — Add 3 more lightpaths (peak load: 5 active) -->
+<timeConfig startTime="0.1">
+
+    <!-- Demand 3: Lorient → Brest (direct, 145km), 200 Gbps -->
+    <demand id="3" src="trxLorient.1" dst="trxBrest.1" rateGbps="200" />
+
+    <!-- Demand 4: Vannes → Lorient (ultra-short, 10km), 300 Gbps -->
+    <demand id="4" src="trxVannes.2" dst="trxLorient.2" rateGbps="300" />
+
+    <!-- Demand 5: Rennes → Lannion (reverse of demand 1, 125km), 400 Gbps.
+         Shares the Lannion↔Rennes EDFA span with demand 1.
+         Co-propagating with demand 1 increases NLI on that span. -->
+    <demand id="5" src="trxRennes.1" dst="trxLannion.1" rateGbps="400" />
+
+</timeConfig>
+
+<!-- t=0.2: Phase 3 — Add 3 more (max load: 8 active) -->
+<timeConfig startTime="0.2">
+
+    <!-- Demand 6: Lorient → Brest (second service on same route), 200 Gbps -->
+    <demand id="6" src="trxLorient.3" dst="trxBrest.3" rateGbps="200" />
+
+    <!-- Demand 7: Vannes → Lorient (second on same route), 200 Gbps -->
+    <demand id="7" src="trxVannes.4" dst="trxLorient.4" rateGbps="200" />
+
+    <!-- Demand 8: Lannion → Rennes (second on same route as demand 1), 200 Gbps.
+         Three services now share the Lannion↔Rennes span (1, 5, 8). -->
+    <demand id="8" src="trxLannion.2" dst="trxRennes.2" rateGbps="200" />
+
+</timeConfig>
+
+<!-- t=0.3: Phase 4 — Tear down 3 heavy demands (5 active after teardown).
+     Removing wide-spectrum demands frees slots and reduces NLI on shared spans.
+     Expect: remaining lightpaths' GSNR improves (especially demand 1 and 8). -->
+<timeConfig startTime="0.3">
+
+    <!-- Drop demand 2: Brest→Vannes (300 Gbps, widest multi-hop service) -->
+    <offDemand id="2" />
+
+    <!-- Drop demand 5: Rennes→Lannion (400 Gbps, widest single-hop service).
+         Frees the Lannion↔Rennes span — demands 1 and 8 should improve. -->
+    <offDemand id="5" />
+
+    <!-- Drop demand 7: Vannes→Lorient (200 Gbps) -->
+    <offDemand id="7" />
+
+</timeConfig>
+
+<!-- t=0.4: Phase 5 — Re-provision 2 new demands on freed spectrum (7 active).
+     These use longer multi-hop paths, stressing different spans.
+     Expect: GSNR on newly-loaded spans decreases; previously unloaded spans now active. -->
+<timeConfig startTime="0.4">
+
+    <!-- Demand 9: Lannion → Vannes (multi-hop via Lorient or Rennes, ~235km), 200 Gbps.
+         Long path — tests multi-span power-mode gain computation. -->
+    <demand id="9" src="trxLannion.1" dst="trxVannes.1" rateGbps="200" />
+
+    <!-- Demand 10: Brest → Rennes (multi-hop, ~200+km), 200 Gbps.
+         Another long path stressing Brest-side EDFAs. -->
+    <demand id="10" src="trxBrest.4" dst="trxRennes.4" rateGbps="200" />
+
+</timeConfig>
+
+<!-- t=0.5: Phase 6 — Selective teardown + replacement (6 active).
+     Tear down 2 services and add 1 new one in the same time step.
+     Shows simultaneous drop+add effect on network-wide QoT. -->
+<timeConfig startTime="0.5">
+
+    <!-- Drop demand 3: Lorient→Brest (frees Lorient↔Brest span) -->
+    <offDemand id="3" />
+
+    <!-- Drop demand 6: Lorient→Brest (second service on same route) -->
+    <offDemand id="6" />
+
+    <!-- Demand 11: Rennes → Brest (new long path, ~200km via Lannion), 300 Gbps.
+         Uses the now-freed Brest-side capacity via a different route. -->
+    <demand id="11" src="trxRennes.1" dst="trxBrest.1" rateGbps="300" />
+
+</timeConfig>
+
+</controllerTimes>

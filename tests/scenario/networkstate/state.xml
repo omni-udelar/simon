@@ -1,0 +1,53 @@
+<!--
+  n, m: G.694.1 (centre 193.1 THz + n x 6.25 GHz, width m x 12.5 GHz). The controller's slot s
+  (12.5 GHz, slot 0 starting at 191.6 THz) holding a channel of m slots has n = 2s + m - 240:
+  slots 0-3 are n=-236, 20-23 n=-196, 40-43 n=-156, 60-63 n=-116.
+-->
+<config>
+    <timeConfig startTime="0">
+        <!-- 1: fully explicit, on fiber 1 at slots 0-3, launched at -2 dBm. Its OTU4 carries one
+             ODU0, in tributary slot 3, for client port 4: pair 4 rides it, pair 0 has no ODU -->
+        <demand id="1" src="trxA.0" dst="trxB.0" path="roadmA.0 roadmB" n="-236" m="4"
+                mode="OR-W-100G-oFEC-31.6Gbd" txPower="-2">
+            <ODU id="0"><rate>ODU0</rate><trib-port-number>1</trib-port-number><trib-slots>3</trib-slots><client-port>4</client-port></ODU>
+        </demand>
+        <!-- 2: 200G 16QAM over A-C-B (160 km): below its required OSNR, deployed anyway -->
+        <demand id="2" src="trxA.1" dst="trxB.1" path="roadmA roadmC roadmB" n="-156" m="4"
+                mode="OR-W-200G-oFEC-31.6Gbd" />
+        <!-- 3: a dynamic demand: RSA and QoT admission, around the explicit spectrum -->
+        <demand id="3" src="trxA.2" dst="trxB.2" rateGbps="100" />
+        <!-- 4: partial: the path only; the mode follows the rate, the spectrum is the first free -->
+        <demand id="4" src="trxA.3" dst="trxB.3" path="roadmA.1 roadmB" rateGbps="100" />
+
+        <!-- What the hardware cannot carry: each one rejected with its cause (line port 4) -->
+        <demand id="10" src="trxA.4" dst="trxB.4" path="roadmA.0 roadmB" n="-236" m="4" mode="OR-W-100G-oFEC-31.6Gbd" />
+        <demand id="11" src="trxA.4" dst="trxB.4" path="roadmA roadmB" n="-196" m="4" mode="OR-W-100G-oFEC-31.6Gbd" />
+        <demand id="12" src="trxA.4" dst="trxB.4" path="roadmA roadmC" mode="OR-W-100G-oFEC-31.6Gbd" />
+        <demand id="13" src="trxA.4" dst="trxB.4" path="roadmA roadmX roadmB" mode="OR-W-100G-oFEC-31.6Gbd" />
+        <demand id="14" src="trxA.4" dst="trxB.4" path="roadmA.1 roadmB" mode="OR-W-999G" />
+        <demand id="15" src="trxA.4" dst="trxB.4" path="roadmA.1 roadmB" mode="OR-W-400G-oFEC-63.1Gbd" />
+        <demand id="16" src="trxA.4" dst="trxB.4" path="roadmA.1 roadmB" rateGbps="100" mode="OR-W-200G-oFEC-31.6Gbd" />
+        <demand id="17" src="trxA.4" dst="trxB.4" path="roadmA.1 roadmB" n="-235" m="4" mode="OR-W-100G-oFEC-31.6Gbd" />
+        <demand id="18" src="trxA.4" dst="trxB.4" path="roadmA.1 roadmB" n="500" m="4" mode="OR-W-100G-oFEC-31.6Gbd" />
+        <demand id="19" src="trxA.4" dst="trxB.4" path="roadmA.1 roadmB" n="-195" m="3" mode="OR-W-100G-oFEC-31.6Gbd" />
+        <demand id="20" src="trxA.4" dst="trxB.4" path="roadmA.1 roadmB" n="-196" mode="OR-W-100G-oFEC-31.6Gbd" />
+        <demand id="21" src="trxA.0" dst="trxB.4" path="roadmA.1 roadmB" mode="OR-W-100G-oFEC-31.6Gbd" />
+        <demand id="22" src="trxA.4" dst="trxB.4" path="roadmA roadmC roadmB" n="-116" m="4" mode="OR-W-100G-oFEC-31.6Gbd" />
+        <demand id="23" src="trxA.4" dst="trxB.4" path="roadmA.1 roadmB" n="-196" m="4" targetWidthGHz="75"
+                mode="OR-W-100G-oFEC-31.6Gbd" />
+        <!-- an OTU4 has 80 tributary slots -->
+        <demand id="24" src="trxA.4" dst="trxB.4" path="roadmA.1 roadmB" mode="OR-W-100G-oFEC-31.6Gbd">
+            <ODU id="0"><rate>ODU0</rate><trib-slots>81</trib-slots><client-port>4</client-port></ODU>
+        </demand>
+        <!-- an ODU2 takes 8 tributary slots of an OTU4 -->
+        <demand id="25" src="trxA.4" dst="trxB.4" path="roadmA.1 roadmB" mode="OR-W-100G-oFEC-31.6Gbd">
+            <ODU id="0"><rate>ODU2</rate><trib-slots>1-4</trib-slots><client-port>4</client-port></ODU>
+        </demand>
+    </timeConfig>
+    <timeConfig startTime="1">
+        <!-- the state changes: demand 1 leaves, and its ODU with it: client port 0 rides the line
+             port's own ODU again, on demand 5, which takes the port on fiber 2 at slots 60-63 -->
+        <offDemand id="1" />
+        <demand id="5" src="trxA.0" dst="trxB.0" path="roadmA.1 roadmB" n="-116" m="4" mode="OR-W-100G-oFEC-31.6Gbd" />
+    </timeConfig>
+</config>

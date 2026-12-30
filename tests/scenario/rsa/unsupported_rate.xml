@@ -1,0 +1,7 @@
+<config>
+    <timeConfig startTime="0">
+        <!-- no operational mode carries 1000G -->
+        <demand id="1" src="transponder_i[0]" dst="transponder_d[1]" rateGbps="1000"/>
+        <demand id="2" src="transponder_i[1]" dst="transponder_d[0]" rateGbps="400"/>
+    </timeConfig>
+</config>

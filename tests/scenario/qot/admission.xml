@@ -1,0 +1,7 @@
+<!-- 100G fits this line's OSNR, 200G does not -->
+<config>
+    <timeConfig startTime="0">
+        <demand id="1" src="transponderA.0" dst="transponderB.0" rateGbps="100" />
+        <demand id="2" src="transponderA.1" dst="transponderB.1" rateGbps="200" />
+    </timeConfig>
+</config>

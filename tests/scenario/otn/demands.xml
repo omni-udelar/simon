@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- One 100G lightpath (OTU4) between the two transponders: every config shares it -->
+<config>
+  <timeConfig startTime="0">
+    <demand id="1" src="transponder[0].0" dst="transponder[1].0" rateGbps="100" />
+  </timeConfig>
+</config>

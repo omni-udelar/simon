@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- One ODU0 (1.239 Gbit/s OPU0 payload, GFP-F) in the OTU4 of the 100G mode -->
+<otnConfig>
+  <OTU id="0">
+    <rate>OTU4</rate>
+    <tx-sapi>OTU-A</tx-sapi>
+    <tx-dapi>OTU-A</tx-dapi>
+    <expected-sapi>OTU-A</expected-sapi>
+    <expected-dapi>OTU-A</expected-dapi>
+  </OTU>
+  <ODU id="0">
+    <rate>ODU0</rate>
+    <tx-sapi>SVC-0</tx-sapi>
+    <tx-dapi>SVC-0</tx-dapi>
+    <expected-sapi>SVC-0</expected-sapi>
+    <expected-dapi>SVC-0</expected-dapi>
+    <parent-otu>0</parent-otu>
+    <trib-port-number>1</trib-port-number>
+    <trib-slots>1</trib-slots>
+    <client-port>0</client-port>
+  </ODU>
+</otnConfig>

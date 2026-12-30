@@ -1,0 +1,6 @@
+<config>
+    <timeConfig startTime="1">
+        <!-- fiber 2 has been cut since 0.3s -->
+        <demand id="1" src="trxA.0" dst="trxB.0" path="roadmA.1 roadmB" n="-236" m="4" mode="OR-W-100G-oFEC-31.6Gbd" />
+    </timeConfig>
+</config>

@@ -1,0 +1,9 @@
+<config>
+    <timeConfig startTime="0">
+        <!-- A -> B: direct (40 km); after the cut, via C (80 km) -->
+        <demand id="1" src="trxA" dst="trxB" rateGbps="100" />
+        <!-- C -> D: direct (40 km, 200 us). The other routes (160 km, 800 us; 200 km, 1000 us)
+             exceed the bound: it stays down until the repair -->
+        <demand id="2" src="trxC" dst="trxD" rateGbps="100" maxDelayUs="500" />
+    </timeConfig>
+</config>

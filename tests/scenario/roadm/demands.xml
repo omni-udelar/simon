@@ -1,0 +1,6 @@
+<config>
+    <timeConfig startTime="0">
+        <demand id="1" src="tpX" dst="tpXfar" rateGbps="100" />
+        <demand id="2" src="tpV" dst="tpVfar" rateGbps="100" />
+    </timeConfig>
+</config>

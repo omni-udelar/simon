@@ -1,0 +1,12 @@
+<config>
+    <timeConfig startTime="0">
+        <!-- roadm_top -> roadm_right, 499 km: within 16QAM's 500 km -->
+        <demand id="1" src="transponder_i[0]" dst="transponder_d[0]" rateGbps="400"/>
+        <!-- roadm_left -> roadm_bottom, 501 km on every path: beyond 16QAM, the only 400G format -->
+        <demand id="2" src="transponder_i[1]" dst="transponder_d[1]" rateGbps="400"/>
+    </timeConfig>
+    <timeConfig startTime="1">
+        <!-- the same 501 km at 200G: QPSK reaches 2000 km -->
+        <demand id="3" src="transponder_i[1]" dst="transponder_d[1]" rateGbps="200"/>
+    </timeConfig>
+</config>

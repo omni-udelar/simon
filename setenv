@@ -1,0 +1,60 @@
+# SimON environment. Source it inside "opp_env shell inet-4.7.0 omnetpp-6.4.0":
+#
+#   source setenv
+#
+# Sets SIMON_ROOT, and puts the virtual environment made by tools/env/install.sh on PATH
+# and PYTHONPATH. Sourcing it twice changes nothing.
+
+# This file's directory (bash, zsh)
+if [ -n "${BASH_VERSION:-}" ]; then
+    _simon_root=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+elif [ -n "${ZSH_VERSION:-}" ]; then
+    _simon_root=$(cd "$(dirname "$0")" && pwd)
+else
+    echo "setenv: only bash and zsh are supported" >&2
+    return 1
+fi
+
+if [ ! -f "$_simon_root/makemakefiles.base" ]; then
+    echo "setenv: '$_simon_root' is not the SimON root directory" >&2
+    unset _simon_root
+    return 1
+fi
+if [ -z "${OMNETPP_ROOT:-}" ] || [ -z "${INET_ROOT:-}" ]; then
+    echo 'setenv: OMNeT++ or INET not found. Run "opp_env shell inet-4.7.0 omnetpp-6.4.0" first.' >&2
+    unset _simon_root
+    return 1
+fi
+
+export SIMON_ROOT="$_simon_root"
+unset _simon_root
+
+case ":$PATH:" in
+    *":$SIMON_ROOT/.venv/bin:"*) ;;
+    *) export PATH="$SIMON_ROOT/.venv/bin:$PATH" ;;
+esac
+
+# The Python interpreter embedded in the simulator finds GNPy through PYTHONPATH.
+# The venv goes last: numpy, scipy, pandas and matplotlib must come from opp_env.
+_simon_site="$SIMON_ROOT/.venv/lib/python$(python3 -c 'import sys; print("%d.%d" % sys.version_info[:2])')/site-packages"
+case ":${PYTHONPATH:-}:" in
+    *":$_simon_site:"*) ;;
+    *) export PYTHONPATH="${PYTHONPATH:+$PYTHONPATH:}$_simon_site" ;;
+esac
+unset _simon_site
+
+# Wheels installed by pip (scikit-learn, onnxruntime) expect these libraries in the system's
+# default path, which nix does not use. Only their directories are added: with all of nix's
+# libraries on LD_LIBRARY_PATH, programs of the host system could load them and break.
+for _simon_lib in libstdc++.so.6 libz.so.1; do
+    _simon_dir=$(printf '%s\n' "${NIX_LDFLAGS:-}" | tr ' ' '\n' | sed -n 's/^-L//p' | while read -r d; do
+        if [ -e "$d/$_simon_lib" ]; then echo "$d"; break; fi
+    done)
+    if [ -n "$_simon_dir" ]; then
+        case ":${LD_LIBRARY_PATH:-}:" in
+            *":$_simon_dir:"*) ;;
+            *) export LD_LIBRARY_PATH="$_simon_dir${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" ;;
+        esac
+    fi
+done
+unset _simon_lib _simon_dir

@@ -1,0 +1,14 @@
+<config>
+    <timeConfig startTime="0">
+        <!-- 1: 200G on fiber 1, slots 0-3, explicit: no admission -->
+        <demand id="1" src="trxA.0" dst="trxB.0" path="roadmA.0 roadmB" n="-236" m="4" mode="OR-W-200G-oFEC-31.6Gbd" />
+    </timeConfig>
+    <timeConfig startTime="1">
+        <!-- 2: a dynamic 100G, admitted next to it (first fit: slots 4-7), degrades demand 1 -->
+        <demand id="2" src="trxA.2" dst="trxB.2" rateGbps="100" />
+    </timeConfig>
+    <timeConfig startTime="1.5">
+        <!-- 3: demand 1's line port and slots are free again: a 100G takes them -->
+        <demand id="3" src="trxA.0" dst="trxB.0" path="roadmA.0 roadmB" n="-236" m="4" mode="OR-W-100G-oFEC-31.6Gbd" />
+    </timeConfig>
+</config>

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "demand-generator"
+version = "0.1.0"
+description = "Demand generator for optical network simulations"
+requires-python = ">=3.11"
+
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+demand-generator = "demand_generator.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

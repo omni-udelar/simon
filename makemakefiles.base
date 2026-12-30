@@ -1,0 +1,30 @@
+#
+# Usage:
+#    make -f makemakefiles
+# or, for Microsoft Visual C++:
+#    nmake -f makemakefiles MMOPT=-n
+#
+
+MAKEMAKE=opp_makemake $(MMOPT)
+
+# opp_env exports INET_ROOT; without it, INET is looked for next to the repository
+INET_4_7_0_PROJ := $(or $(INET_ROOT),$(abspath ../inet-4.7.0))
+
+# The Python data is derived from the interpreter, not hardwired: the environment decides
+# the version (nix, in the case of opp_env), and hardwiring it breaks the link with
+# "cannot find -lpythonX.Y" as soon as it changes.
+#
+#   INCLUDEPY  and not get_path('include'): inside a venv, the latter returns
+#              <venv>/include/pythonX.Y, which is empty. INCLUDEPY comes from the base
+#              installation and always points to the real headers.
+#   LDVERSION  includes the ABI flags, so it gives "3.12" or "3.13t" as appropriate. It is
+#              the variable meant for building the -lpython.
+PY_INCLUDE := $(shell python3 -c 'import sysconfig; print(sysconfig.get_config_var("INCLUDEPY"))')
+PY_LDLIB   := $(shell python3 -c 'import sysconfig; print("python" + sysconfig.get_config_var("LDVERSION"))')
+# Empty if pybind11 is not a package of this Python: then its headers must be in the
+# compiler's search path.
+PYBIND11_INCLUDE := $(shell python3 -c 'import pybind11; print(pybind11.get_include())' 2>/dev/null)
+
+all:
+	@test -n "$(PY_INCLUDE)" || { echo "ERROR: could not derive the Python data. Is there a python3 in the PATH?"; exit 1; }
+	cd src && $(MAKEMAKE) --make-so -f --deep -o optical_network -O out -KINET_4_7_0_PROJ=$(INET_4_7_0_PROJ) -DINET_IMPORT -I. -I$(PY_INCLUDE) $(addprefix -I,$(PYBIND11_INCLUDE)) -I$$\(INET_4_7_0_PROJ\)/src -Imlbridge -L$$\(INET_4_7_0_PROJ\)/src -l$(PY_LDLIB) -lz -lINET$$\(D\)
